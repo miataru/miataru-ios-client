@@ -1150,13 +1150,12 @@ struct LocationTrackingPolicyTests {
             tracking: Bool = true,
             lastRequestAt: Date? = nil
         ) -> Bool {
-            LocationTrackingPolicy.shouldRequestFreshLocationAfterStaleBackgroundBatch(
+            LocationTrackingPolicy.shouldRequestFreshLocationAfterUnusableBackgroundBatch(
                 isTracking: tracking,
                 authorizationStatus: authorization,
                 applicationState: state,
-                updateSourceIsPrimary: sourceIsPrimary,
-                receivedStaleSample: receivedStale,
-                processedFreshSample: processedFresh,
+                receivedUnusablePrimarySample: sourceIsPrimary && receivedStale,
+                receivedUsablePrimarySample: sourceIsPrimary && processedFresh,
                 lastRequestAt: lastRequestAt,
                 now: now
             )
@@ -1172,6 +1171,57 @@ struct LocationTrackingPolicyTests {
         #expect(!shouldRecover(tracking: false))
         #expect(!shouldRecover(lastRequestAt: now.addingTimeInterval(-59)))
         #expect(shouldRecover(lastRequestAt: now.addingTimeInterval(-60)))
+    }
+
+    @Test("A timestamp-fresh but unusably coarse primary fix needs background recovery")
+    func coarseBackgroundSignificantChangeCallbackRequestsFreshFix() {
+        let now = Date(timeIntervalSince1970: 50_000)
+        let maximumAccuracy = LocationSamplePolicy.maximumAcceptedHorizontalAccuracy
+        let unusableAccuracies: [CLLocationAccuracy] = [2_466, 2_000, -1, .infinity, .nan]
+        for accuracy in unusableAccuracies {
+            let quality = LocationTrackingPolicy.PrimaryBackgroundSampleQuality(
+                decision: .process,
+                horizontalAccuracy: accuracy
+            )
+            #expect(quality == .poorAccuracy)
+            #expect(LocationTrackingPolicy.shouldRequestFreshLocationAfterUnusableBackgroundBatch(
+                isTracking: true,
+                authorizationStatus: .authorizedAlways,
+                applicationState: .background,
+                receivedUnusablePrimarySample: quality == .poorAccuracy,
+                receivedUsablePrimarySample: false,
+                lastRequestAt: nil,
+                now: now
+            ))
+        }
+
+        #expect(LocationTrackingPolicy.PrimaryBackgroundSampleQuality(
+            decision: .process,
+            horizontalAccuracy: maximumAccuracy
+        ) == .usable)
+        #expect(LocationTrackingPolicy.PrimaryBackgroundSampleQuality(
+            decision: .outOfOrder,
+            horizontalAccuracy: 2_466
+        ) == .ignored)
+        #expect(LocationTrackingPolicy.PrimaryBackgroundSampleQuality(
+            decision: .stale,
+            horizontalAccuracy: 2_466
+        ) == .stale)
+    }
+
+    @Test("Deferred Smart fence exits are only replayed within the startup window")
+    func deferredSmartExitFenceEventExpires() {
+        let receivedAt = Date(timeIntervalSince1970: 50_000)
+        #expect(LocationTrackingPolicy.isFreshDeferredSmartExitFenceEvent(receivedAt: receivedAt, now: receivedAt))
+        #expect(LocationTrackingPolicy.isFreshDeferredSmartExitFenceEvent(
+            receivedAt: receivedAt, now: receivedAt.addingTimeInterval(60)
+        ))
+        #expect(!LocationTrackingPolicy.isFreshDeferredSmartExitFenceEvent(
+            receivedAt: receivedAt, now: receivedAt.addingTimeInterval(61)
+        ))
+        #expect(!LocationTrackingPolicy.isFreshDeferredSmartExitFenceEvent(
+            receivedAt: receivedAt, now: receivedAt.addingTimeInterval(-1)
+        ))
     }
 
     @Test("Background battery threshold only disables frequent mode when active and known")

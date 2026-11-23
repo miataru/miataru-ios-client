@@ -406,13 +406,36 @@ enum LocationTrackingPolicy {
         authorizationStatus == .denied || authorizationStatus == .restricted
     }
 
-    static func shouldRequestFreshLocationAfterStaleBackgroundBatch(
+    static func isFreshDeferredSmartExitFenceEvent(receivedAt: Date, now: Date) -> Bool {
+        (0...60).contains(now.timeIntervalSince(receivedAt))
+    }
+
+    enum PrimaryBackgroundSampleQuality: Equatable {
+        case ignored
+        case stale
+        case poorAccuracy
+        case usable
+
+        init(decision: LocationSamplePolicy.ProcessingDecision, horizontalAccuracy: CLLocationAccuracy) {
+            switch decision {
+            case .stale:
+                self = .stale
+            case .process:
+                self = horizontalAccuracy.isFinite &&
+                    (0...LocationSamplePolicy.maximumAcceptedHorizontalAccuracy).contains(horizontalAccuracy)
+                    ? .usable : .poorAccuracy
+            default:
+                self = .ignored
+            }
+        }
+    }
+
+    static func shouldRequestFreshLocationAfterUnusableBackgroundBatch(
         isTracking: Bool,
         authorizationStatus: CLAuthorizationStatus,
         applicationState: UIApplication.State,
-        updateSourceIsPrimary: Bool,
-        receivedStaleSample: Bool,
-        processedFreshSample: Bool,
+        receivedUnusablePrimarySample: Bool,
+        receivedUsablePrimarySample: Bool,
         lastRequestAt: Date?,
         now: Date,
         minimumInterval: TimeInterval = 60
@@ -420,9 +443,8 @@ enum LocationTrackingPolicy {
         guard isTracking,
               authorizationStatus == .authorizedAlways,
               applicationState != .active,
-              updateSourceIsPrimary,
-              receivedStaleSample,
-              !processedFreshSample else {
+              receivedUnusablePrimarySample,
+              !receivedUsablePrimarySample else {
             return false
         }
         guard let lastRequestAt else { return true }

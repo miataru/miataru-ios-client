@@ -116,14 +116,15 @@ final class LocationManager: NSObject, ObservableObject {
     private var smartFrequentBackgroundLastMovementThresholdMeters: CLLocationDistance?
     private var smartFrequentBackgroundStartupGuardPending = true
     private var backgroundLocationLaunchPendingForeground = false
-    private var lastStalePrimaryRecoveryRequestAt: Date?
-    private var pendingStalePrimaryRecoveryBackgroundTask: LocationUploadBackgroundTaskToken?
-    private var pendingStalePrimaryRecoveryExpirationTask: Task<Void, Never>?
+    private var lastPrimaryRecoveryRequestAt: Date?
+    private var pendingPrimaryRecoveryBackgroundTask: LocationUploadBackgroundTaskToken?
+    private var pendingPrimaryRecoveryExpirationTask: Task<Void, Never>?
     private var pendingSmartFollowUpProbe: LocationFollowUpProbeState?
     private var lastSmartFollowUpProbeAt: Date?
     private var smartFollowUpProbeExpirationTask: Task<Void, Never>?
     private var smartFollowUpProbeBackgroundTask: LocationUploadBackgroundTaskToken?
     private var isSmartFrequentExitFenceActive = false
+    private var pendingSmartExitFenceEvent: (region: CLRegion, receivedAt: Date)?
     private var smartFrequentExitFenceRecoveryAwaitingLocationUpdate = false
     private var pendingLargeJumpLocation: PendingLargeJumpLocation?
     private var headingSmoother = HeadingSmoother()
@@ -281,6 +282,8 @@ final class LocationManager: NSObject, ObservableObject {
                 reason: pendingSignificantChangeRearm.reason
             )
         }
+
+        replayDeferredSmartExitFenceEventIfReady()
     }
 
     private func resumePendingExplicitPermissionRequestIfPossible() {
@@ -307,7 +310,7 @@ final class LocationManager: NSObject, ObservableObject {
         debugLog("App did become active")
         recoverDeferredStartupIfPossible(reason: "app became active after first unlock")
         Task { @MainActor in
-            self.finishStalePrimaryRecoveryBackgroundTask()
+            self.finishPrimaryRecoveryBackgroundTask()
         }
         backgroundLocationLaunchPendingForeground = false
         if pendingLaunchRestore?.applicationStateContext == .forceBackground {
@@ -808,7 +811,8 @@ final class LocationManager: NSObject, ObservableObject {
                 "applicationStateContext": .string(String(describing: applicationStateContext)),
                 "authorizationStatus": .integer(Int(authorizationStatus.rawValue)),
                 "manualFrequentEnabled": .bool(settings.frequentBackgroundLocationUpdatesEnabled),
-                "smartEnabled": .bool(settings.smartFrequentBackgroundLocationUpdatesEnabled)
+                "smartEnabled": .bool(settings.smartFrequentBackgroundLocationUpdatesEnabled),
+                "backgroundRefreshStatus": .integer(UIApplication.shared.backgroundRefreshStatus.rawValue)
             ],
             persistence: .immediate
         )
@@ -1320,7 +1324,7 @@ final class LocationManager: NSObject, ObservableObject {
     func recoverDeferredStartupIfPossible(reason: String) {
         guard LocationTrackingStorageAvailability.isAvailable else { return }
         guard settings.needsProtectedSettingsReload else {
-            if pendingLaunchRestore != nil || pendingSignificantChangeRearm != nil {
+            if pendingLaunchRestore != nil || pendingSignificantChangeRearm != nil || pendingSmartExitFenceEvent != nil {
                 drainPendingAuthorizationStartup(reason: reason)
             }
             return
@@ -1928,6 +1932,7 @@ final class LocationManager: NSObject, ObservableObject {
         let baseEligibility = applicationState != .active &&
         isTracking &&
         settings.trackAndReportLocation &&
+        !settings.isTrackingPaused &&
         authorizationStatus == .authorizedAlways &&
         !settings.deviceKeyAuthBlocked &&
         settings.smartFrequentBackgroundLocationUpdatesEnabled &&
@@ -3806,7 +3811,7 @@ final class LocationManager: NSObject, ObservableObject {
     func appDidEnterForeground() {
         debugLog("[LocationManager] App did enter foreground")
         Task { @MainActor in
-            self.finishStalePrimaryRecoveryBackgroundTask()
+            self.finishPrimaryRecoveryBackgroundTask()
         }
         backgroundLocationLaunchPendingForeground = false
         smartFrequentBackgroundStartupGuardPending = false
@@ -3830,6 +3835,7 @@ final class LocationManager: NSObject, ObservableObject {
         finishSmartFollowUpProbe(reason: "tracking services stopped")
         backgroundForensicsRecorder.clearFenceConsistencyCheck()
         guard trackingStateReady else { return }
+        pendingSmartExitFenceEvent = nil
         debugLog("[LocationManager] Stopping all location services")
         recordForensicServiceAssertion(mode: .stopped)
         coreLocationServices.stopManagedLocationUpdates()
@@ -3878,7 +3884,7 @@ final class LocationManager: NSObject, ObservableObject {
                   batteryAboveThreshold: !isBatteryAtOrBelowFrequentBackgroundThreshold(),
                   backgroundSignificantChangeMode: mode == .backgroundSignificantChange,
                   startupGuardPending: smartFrequentBackgroundStartupGuardPending,
-                  stalePrimaryRecoveryPending: pendingStalePrimaryRecoveryBackgroundTask != nil
+                  stalePrimaryRecoveryPending: pendingPrimaryRecoveryBackgroundTask != nil
               ),
               LocationFollowUpProbeState.canStart(
                   now: now,
@@ -3995,27 +4001,27 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     @MainActor
-    private func holdBackgroundTaskForStalePrimaryRecovery(
+    private func holdBackgroundTaskForPrimaryRecovery(
         _ callbackTask: LocationUploadBackgroundTaskToken?,
         applicationState: UIApplication.State
     ) -> Bool {
-        finishStalePrimaryRecoveryBackgroundTask()
-        pendingStalePrimaryRecoveryBackgroundTask = callbackTask
+        finishPrimaryRecoveryBackgroundTask()
+        pendingPrimaryRecoveryBackgroundTask = callbackTask
             ?? LocationUploadBackgroundTaskToken.beginForLocationCallbackIfNeeded(applicationState: applicationState)
-        pendingStalePrimaryRecoveryExpirationTask = Task { @MainActor [weak self] in
+        pendingPrimaryRecoveryExpirationTask = Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: 20_000_000_000)
             guard !Task.isCancelled else { return }
-            self?.finishStalePrimaryRecoveryBackgroundTask()
+            self?.finishPrimaryRecoveryBackgroundTask()
         }
         return callbackTask != nil
     }
 
     @MainActor
-    private func finishStalePrimaryRecoveryBackgroundTask() {
-        pendingStalePrimaryRecoveryExpirationTask?.cancel()
-        pendingStalePrimaryRecoveryExpirationTask = nil
-        pendingStalePrimaryRecoveryBackgroundTask?.end()
-        pendingStalePrimaryRecoveryBackgroundTask = nil
+    private func finishPrimaryRecoveryBackgroundTask() {
+        pendingPrimaryRecoveryExpirationTask?.cancel()
+        pendingPrimaryRecoveryExpirationTask = nil
+        pendingPrimaryRecoveryBackgroundTask?.end()
+        pendingPrimaryRecoveryBackgroundTask = nil
     }
 
     private func locationUpdateSource(for manager: CLLocationManager) -> LocationUpdateSource {
@@ -4158,7 +4164,8 @@ extension LocationManager: CLLocationManagerDelegate {
             var didCleanUpStaleFrequentCallback = false
             var shouldSuppressCallback = false
             var receivedStalePrimarySample = false
-            var processedFreshPrimarySample = false
+            var receivedPoorAccuracyPrimarySample = false
+            var receivedUsablePrimarySample = false
             var locationsPendingUpload: [CLLocation] = []
 
             for location in orderedLocations {
@@ -4169,14 +4176,19 @@ extension LocationManager: CLLocationManagerDelegate {
                     applicationState: applicationState,
                     updateSource: updateSource
                 )
-                if updateSource == .primary, sampleDecision == .stale {
-                    receivedStalePrimarySample = true
+                if updateSource == .primary {
+                    switch LocationTrackingPolicy.PrimaryBackgroundSampleQuality(
+                        decision: sampleDecision,
+                        horizontalAccuracy: location.horizontalAccuracy
+                    ) {
+                    case .stale: receivedStalePrimarySample = true
+                    case .poorAccuracy: receivedPoorAccuracyPrimarySample = true
+                    case .usable: receivedUsablePrimarySample = true
+                    case .ignored: break
+                    }
                 }
                 guard sampleDecision == .process else {
                     continue
-                }
-                if updateSource == .primary {
-                    processedFreshPrimarySample = true
                 }
                 self.reconcileFenceConsistencyCheck(now: sampleProcessingNow)
                 self.backgroundForensicsRecorder.recordFenceConsistencyLocation(location, source: updateSource.rawValue, now: sampleProcessingNow)
@@ -4260,36 +4272,36 @@ extension LocationManager: CLLocationManagerDelegate {
                     didSwitchFrequentBackgroundMode: didSwitchFrequentBackgroundMode
                 )
             }
-            if isSmartFrequentStartupBatch, processedFreshPrimarySample {
+            if isSmartFrequentStartupBatch, receivedUsablePrimarySample {
                 self.smartFrequentBackgroundStartupGuardPending = false
             }
             self.reconcileSmartFrequentExitFence(reason: "location update")
 
-            if processedFreshPrimarySample {
-                self.finishStalePrimaryRecoveryBackgroundTask()
+            if receivedUsablePrimarySample {
+                self.finishPrimaryRecoveryBackgroundTask()
             }
             let recoveryNow = Date()
-            if LocationTrackingPolicy.shouldRequestFreshLocationAfterStaleBackgroundBatch(
-                isTracking: self.isTracking && self.settings.trackAndReportLocation && !self.settings.deviceKeyAuthBlocked,
+            if LocationTrackingPolicy.shouldRequestFreshLocationAfterUnusableBackgroundBatch(
+                isTracking: self.isTracking && self.settings.trackAndReportLocation &&
+                    !self.settings.deviceKeyAuthBlocked && !self.settings.isTrackingPaused,
                 authorizationStatus: self.authorizationStatus,
                 applicationState: applicationState,
-                updateSourceIsPrimary: updateSource == .primary,
-                receivedStaleSample: receivedStalePrimarySample,
-                processedFreshSample: processedFreshPrimarySample,
-                lastRequestAt: self.lastStalePrimaryRecoveryRequestAt,
+                receivedUnusablePrimarySample: receivedStalePrimarySample || receivedPoorAccuracyPrimarySample,
+                receivedUsablePrimarySample: receivedUsablePrimarySample,
+                lastRequestAt: self.lastPrimaryRecoveryRequestAt,
                 now: recoveryNow
             ) {
-                self.lastStalePrimaryRecoveryRequestAt = recoveryNow
-                callbackTaskHandedToRecovery = self.holdBackgroundTaskForStalePrimaryRecovery(
+                self.lastPrimaryRecoveryRequestAt = recoveryNow
+                callbackTaskHandedToRecovery = self.holdBackgroundTaskForPrimaryRecovery(
                     callbackBackgroundTask,
                     applicationState: applicationState
                 )
                 self.diagnosticsLog.append(
                     level: .warning,
-                    event: "stalePrimaryLocationRecovery",
-                    summary: "Requested a fresh location after a stale background significant-change callback.",
+                    event: "primaryLocationRecovery",
+                    summary: "Requested a usable location after a background significant-change callback.",
                     result: "one-shot requested",
-                    reason: "no fresh primary sample in callback batch",
+                    reason: receivedPoorAccuracyPrimarySample ? "primary sample accuracy too poor" : "only stale primary samples",
                     checks: self.trackingEligibilityChecks(status: self.authorizationStatus),
                     context: ["source": .string(updateSource.rawValue)],
                     persistence: .immediate
@@ -4667,7 +4679,7 @@ extension LocationManager: CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         Task { @MainActor in
             if manager === self.locationManager {
-                self.finishStalePrimaryRecoveryBackgroundTask()
+                self.finishPrimaryRecoveryBackgroundTask()
             }
             self.serverUpdateStatus = .failed(error.localizedDescription)
             self.diagnosticsLog.append(
@@ -4684,9 +4696,27 @@ extension LocationManager: CLLocationManagerDelegate {
 
     func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
         Task { @MainActor in
+            guard manager === self.locationManager,
+                  region.identifier == Self.smartFrequentExitFenceIdentifier else { return }
+            guard self.trackingStateReady && self.authorizationStatusResolved else {
+                // The first exit can arrive before launch settings or authorization are ready.
+                self.pendingSmartExitFenceEvent = (region, Date())
+                self.recoverDeferredStartupIfPossible(reason: "region exit during deferred startup")
+                return
+            }
             self.recoverDeferredStartupIfPossible(reason: "region exit after first unlock")
             self.handleSmartFrequentExitFenceExit(region: region)
         }
+    }
+
+    private func replayDeferredSmartExitFenceEventIfReady() {
+        guard trackingStateReady, authorizationStatusResolved, let pendingSmartExitFenceEvent else { return }
+        self.pendingSmartExitFenceEvent = nil
+        guard LocationTrackingPolicy.isFreshDeferredSmartExitFenceEvent(
+            receivedAt: pendingSmartExitFenceEvent.receivedAt,
+            now: Date()
+        ) else { return }
+        handleSmartFrequentExitFenceExit(region: pendingSmartExitFenceEvent.region)
     }
 
     func locationManager(_ manager: CLLocationManager, monitoringDidFailFor region: CLRegion?, withError error: Error) {

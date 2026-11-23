@@ -1,3 +1,7 @@
+version 3.6.3
+- Prepared development build 1 with matching app and widget metadata.
+- Request a usable fix after a stale or overly coarse background location wake, and retain early Smart fence exits until startup can process them.
+
 version 3.6.2
 - Prepared development build 4 with matching app and widget metadata.
 - Require a newer measurement to confirm a deferred large location jump, preventing cached fixes from confirming themselves.
