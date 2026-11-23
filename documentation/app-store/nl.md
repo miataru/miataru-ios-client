@@ -21,6 +21,7 @@ Gebruik widgets voor geselecteerde apparaten en vraag Siri of Opdrachten naar de
 Miataru verstuurt wachtende locatiepunten nu in groepen van maximaal tien, in de volgorde van de wachtrij. Zo kan de app de achterstand sneller inhalen terwijl je onderweg bent.
 
 Als de app op de achtergrond actief wordt met een verouderde of onnauwkeurige locatie, vraagt hij een nieuwe meting aan.
+De status voor locatietoegang tijdens gebruik van de app wordt nu weergegeven in je gekozen taal.
 ```
 
 ## Keywords

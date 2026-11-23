@@ -21,6 +21,7 @@ Usa i widget per i dispositivi selezionati e chiedi a Siri o Comandi l’ultima 
 Miataru ora invia i punti di posizione in attesa in gruppi di massimo dieci, nell’ordine della coda. In questo modo può smaltire più rapidamente gli aggiornamenti mentre ti sposti.
 
 Se l’app si riattiva in background con una posizione troppo vecchia o imprecisa, chiede una nuova rilevazione.
+Lo stato del permesso di accedere alla posizione «Mentre usi l’app» ora viene mostrato nella lingua che hai scelto.
 ```
 
 ## Keywords

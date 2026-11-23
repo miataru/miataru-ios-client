@@ -21,6 +21,7 @@ Utilise des widgets pour les appareils sélectionnés et demande à Siri ou Racc
 Miataru envoie désormais les positions en attente par lots de dix maximum, dans leur ordre de mise en file. Les mises à jour peuvent ainsi rattraper leur retard plus vite pendant tes déplacements.
 
 Quand l’app se réveille en arrière-plan avec une position trop ancienne ou imprécise, elle demande une nouvelle mesure.
+Le statut de l’autorisation de localisation « Lorsque l’app est active » s’affiche désormais dans la langue de ton choix.
 ```
 
 ## Keywords

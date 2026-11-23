@@ -21,6 +21,7 @@ Nutze Widgets für ausgewählte Geräte und frage Siri oder Kurzbefehle nach dem
 Miataru sendet wartende Standortpunkte jetzt in Paketen von bis zu zehn, in der Reihenfolge der Warteschlange. So kann die Warteschlange schneller aufholen, während du dich weiterbewegst.
 
 Wenn die App im Hintergrund mit einer zu alten oder zu ungenauen Position aufwacht, fordert sie eine neue Standortmessung an.
+Der Status für den Standortzugriff „Beim Verwenden der App“ wird jetzt in deiner gewählten Sprache angezeigt.
 ```
 
 ## Keywords

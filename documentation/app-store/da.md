@@ -21,6 +21,7 @@ Brug widgets til udvalgte enheder, og bed Siri eller Genveje om en enheds senest
 Ventende positionsopdateringer sendes nu i grupper på op til ti og i den rækkefølge, de blev lagt i kø. Det gør det lettere at indhente køen, mens du bevæger dig.
 
 Når appen vågner i baggrunden med en for gammel eller upræcis position, beder den om en ny måling.
+Status for positionsadgang under brug af appen vises nu på dit valgte sprog.
 ```
 
 ## Keywords

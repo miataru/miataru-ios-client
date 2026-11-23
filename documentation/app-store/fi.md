@@ -21,6 +21,7 @@ Käytä valittujen laitteiden widgetejä ja pyydä Siriltä tai Pikakomentoilta 
 Miataru lähettää nyt jonossa olevat sijaintipisteet enintään kymmenen pisteen erissä jonotusjärjestyksessä. Näin jono voi purkautua nopeammin myös liikkeellä ollessasi.
 
 Jos sijainti on vanhentunut tai epätarkka sovelluksen aktivoituessa taustalla, sovellus pyytää uutta sijaintimittausta.
+Vain appia käytettäessä sallitun sijainnin käytön tila näkyy nyt valitsemallasi kielellä.
 ```
 
 ## Keywords
