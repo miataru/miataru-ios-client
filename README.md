@@ -4,6 +4,8 @@
 
 Current checkout: **development version 3.6.3 (build 2)**, iOS deployment target **18.6**, SwiftUI app target plus WidgetKit extension, localized for **da, de, en, es, fi, fr, it, ja, nl, and zh-Hans**.
 
+App Store Connect accepted Miataru 3.6.3 build 2 for TestFlight on 2026-11-23 05:35:04 CET. Commit `5c42473c` passed the clean release gate with 429 tests (417 Unit and 12 serial UI), with no failures or skips. Archive and export verification checked matching app and widget metadata, arm64, signing, and dSYMs. Apple processing had started at acknowledgement. TestFlight availability remains unconfirmed. Local release record is `miataru/artifacts/releases/release-3.6.3-2-state.json`.
+
 Version 3.6.3 build 1 passed the full `release` gate with 428 tests (416 Unit and 12 UI). The German App Store lists version 3.6.2. [App Store version history](https://apps.apple.com/de/app/miataru-standort-teilen/id717539389)
 
 App Store Connect accepted the 3.6.3 build 1 upload for TestFlight on 2026-11-23 05:00:44 CET. Apple had started processing the build at acknowledgement. Local release record is `miataru/artifacts/releases/release-3.6.3-1-state.json`.
