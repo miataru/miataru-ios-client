@@ -1,4 +1,6 @@
 version 3.6.3
+- Prepared development build 3 with matching app and widget metadata.
+- Localized the While Using the App permission status in all supported languages.
 - Prepared build 2 with matching app and widget metadata.
 - Send queued location updates in FIFO requests of up to ten points so the queue can catch up faster during movement.
 - Prepared development build 1 with matching app and widget metadata.

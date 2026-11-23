@@ -742,7 +742,7 @@ struct PermissionStatusView: View {
         case .authorizedAlways:
             return NSLocalizedString("Full permissions granted", tableName: "LocationTracking", comment: "permission text in Location Tracking Status")
         case .authorizedWhenInUse:
-            return NSLocalizedString("Only allowed when app in foregrond", tableName: "LocationTracking", comment: "permission text in Location Tracking Status")
+            return NSLocalizedString("location_tracking_status_foreground_only", tableName: "LocationTracking", comment: "permission text in Location Tracking Status")
         case .denied:
             return NSLocalizedString("Location access denied", comment: "permission text in Location Tracking Status")
         case .restricted:
