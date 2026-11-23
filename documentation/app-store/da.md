@@ -18,7 +18,9 @@ Brug widgets til udvalgte enheder, og bed Siri eller Genveje om en enheds senest
 
 ## What's New
 ```text
-Ventende positionsopdateringer kan nu sendes hurtigere, også mens du bevæger dig. Miataru sender op til ti positioner ad gangen i den rækkefølge, de blev lagt i kø.
+Ventende positionsopdateringer sendes nu i grupper på op til ti og i den rækkefølge, de blev lagt i kø. Det gør det lettere at indhente køen, mens du bevæger dig.
+
+Når appen vågner i baggrunden med en for gammel eller upræcis position, beder den om en ny måling.
 ```
 
 ## Keywords

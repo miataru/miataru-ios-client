@@ -18,7 +18,9 @@ Use widgets for selected devices and ask Siri or Shortcuts for a device's last k
 
 ## What's New
 ```text
-Pending location updates can now catch up faster while you’re moving. Miataru sends up to ten points at a time, in the order they were queued.
+Miataru now sends queued location points in batches of up to ten, in queue order. This helps pending updates catch up while you keep moving.
+
+When the app wakes in the background with a stale or imprecise location, it requests a fresh fix.
 ```
 
 ## Keywords

@@ -18,7 +18,9 @@ Utilise des widgets pour les appareils sélectionnés et demande à Siri ou Racc
 
 ## What's New
 ```text
-Les mises à jour de position en attente peuvent désormais être envoyées plus rapidement, même pendant vos déplacements. Miataru envoie jusqu’à dix positions à la fois, dans leur ordre de mise en file d’attente.
+Miataru envoie désormais les positions en attente par lots de dix maximum, dans leur ordre de mise en file. Les mises à jour peuvent ainsi rattraper leur retard plus vite pendant tes déplacements.
+
+Quand l’app se réveille en arrière-plan avec une position trop ancienne ou imprécise, elle demande une nouvelle mesure.
 ```
 
 ## Keywords

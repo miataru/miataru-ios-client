@@ -18,7 +18,9 @@ Usa i widget per i dispositivi selezionati e chiedi a Siri o Comandi l’ultima 
 
 ## What's New
 ```text
-Gli aggiornamenti di posizione in attesa ora possono essere inviati più rapidamente, anche mentre ti sposti. Miataru invia fino a dieci punti alla volta, nell’ordine in cui sono stati messi in coda.
+Miataru ora invia i punti di posizione in attesa in gruppi di massimo dieci, nell’ordine della coda. In questo modo può smaltire più rapidamente gli aggiornamenti mentre ti sposti.
+
+Se l’app si riattiva in background con una posizione troppo vecchia o imprecisa, chiede una nuova rilevazione.
 ```
 
 ## Keywords

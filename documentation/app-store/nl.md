@@ -18,7 +18,9 @@ Gebruik widgets voor geselecteerde apparaten en vraag Siri of Opdrachten naar de
 
 ## What's New
 ```text
-Locatie-updates in de wachtrij kunnen nu sneller worden verstuurd, ook als je onderweg bent. Miataru verstuurt maximaal tien locaties tegelijk, in de volgorde waarin ze in de wachtrij zijn gezet.
+Miataru verstuurt wachtende locatiepunten nu in groepen van maximaal tien, in de volgorde van de wachtrij. Zo kan de app de achterstand sneller inhalen terwijl je onderweg bent.
+
+Als de app op de achtergrond actief wordt met een verouderde of onnauwkeurige locatie, vraagt hij een nieuwe meting aan.
 ```
 
 ## Keywords

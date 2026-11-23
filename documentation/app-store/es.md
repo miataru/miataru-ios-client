@@ -18,7 +18,9 @@ Usa widgets para los dispositivos que elijas y pide a Siri o Atajos la última u
 
 ## What's New
 ```text
-Las actualizaciones de ubicación pendientes ahora se envían más rápido, incluso cuando sigues en movimiento. Miataru envía hasta diez puntos a la vez en el orden en que se pusieron en cola.
+Miataru envía ahora los puntos de ubicación pendientes en grupos de hasta diez, en el orden de la cola. Así puede ponerse al día más rápido mientras sigues en movimiento.
+
+Si la app se activa en segundo plano con una ubicación antigua o imprecisa, solicita una nueva medición.
 ```
 
 ## Keywords

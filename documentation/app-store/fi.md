@@ -18,7 +18,9 @@ Käytä valittujen laitteiden widgetejä ja pyydä Siriltä tai Pikakomentoilta 
 
 ## What's New
 ```text
-Jonossa olevat sijaintipäivitykset voidaan nyt lähettää nopeammin myös liikkeellä ollessasi. Miataru lähettää enintään kymmenen sijaintipistettä kerrallaan jonotusjärjestyksessä.
+Miataru lähettää nyt jonossa olevat sijaintipisteet enintään kymmenen pisteen erissä jonotusjärjestyksessä. Näin jono voi purkautua nopeammin myös liikkeellä ollessasi.
+
+Jos sijainti on vanhentunut tai epätarkka sovelluksen aktivoituessa taustalla, sovellus pyytää uutta sijaintimittausta.
 ```
 
 ## Keywords

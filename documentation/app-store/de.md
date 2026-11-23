@@ -18,7 +18,9 @@ Nutze Widgets für ausgewählte Geräte und frage Siri oder Kurzbefehle nach dem
 
 ## What's New
 ```text
-Ausstehende Standortmeldungen können jetzt schneller aufgeholt werden, auch wenn du dich weiterbewegst. Miataru sendet bis zu zehn Punkte auf einmal in der Reihenfolge, in der sie in die Warteschlange gelangt sind.
+Miataru sendet wartende Standortpunkte jetzt in Paketen von bis zu zehn, in der Reihenfolge der Warteschlange. So kann die Warteschlange schneller aufholen, während du dich weiterbewegst.
+
+Wenn die App im Hintergrund mit einer zu alten oder zu ungenauen Position aufwacht, fordert sie eine neue Standortmessung an.
 ```
 
 ## Keywords
