@@ -2,7 +2,9 @@
 
 **miataru** is an open-source iPhone and iPad app for privacy-focused location sharing, device management, and navigation through Miataru servers chosen by the user.
 
-Current checkout: **development version 3.6.3 (build 2)**, iOS deployment target **18.6**, SwiftUI app target plus WidgetKit extension, localized for **da, de, en, es, fi, fr, it, ja, nl, and zh-Hans**.
+Current checkout: **development version 3.6.3 (build 3)**, iOS deployment target **18.6**, SwiftUI app target plus WidgetKit extension, localized for **da, de, en, es, fi, fr, it, ja, nl, and zh-Hans**.
+
+App Store Connect accepted Miataru 3.6.3 build 3 for TestFlight on 2026-11-23 at 15:22:11 CET. Commit `364f1fbb` passed the clean release gate with 429 tests (417 Unit and 12 serial UI), with no failures or skips. Archive and export verification checked app and widget metadata, arm64, distribution signing, matching dSYMs, and all 242 LocationTracking entries in ten languages. Apple processing had started at acknowledgement. TestFlight availability remains unconfirmed. Local release record is `miataru/artifacts/releases/release-3.6.3-3-state.json`.
 
 App Store Connect accepted Miataru 3.6.3 build 2 for TestFlight on 2026-11-23 05:35:04 CET. Commit `5c42473c` passed the clean release gate with 429 tests (417 Unit and 12 serial UI), with no failures or skips. Archive and export verification checked matching app and widget metadata, arm64, signing, and dSYMs. Apple processing had started at acknowledgement. TestFlight availability remains unconfirmed. Local release record is `miataru/artifacts/releases/release-3.6.3-2-state.json`.
 
