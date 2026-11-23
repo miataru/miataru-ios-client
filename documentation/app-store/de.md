@@ -18,7 +18,7 @@ Nutze Widgets für ausgewählte Geräte und frage Siri oder Kurzbefehle nach dem
 
 ## What's New
 ```text
-Verbesserte Startzuverlässigkeit nach einem Neustart des iPhones. Die optionale Standortdiagnose zeigt den Zustand der Ortungsdienste nach Änderungen am Tracking genauer an und hilft, einen weiterhin sichtbaren Standortindikator zu untersuchen.
+Ausstehende Standortmeldungen können jetzt schneller aufgeholt werden, auch wenn du dich weiterbewegst. Miataru sendet bis zu zehn Punkte auf einmal in der Reihenfolge, in der sie in die Warteschlange gelangt sind.
 ```
 
 ## Keywords

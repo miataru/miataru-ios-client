@@ -221,6 +221,22 @@ enum MiataruAppAPI {
         }
     }
 
+    static func updateLocations(
+        serverURL: URL,
+        locationData: [UpdateLocationPayload],
+        enableHistory: Bool,
+        retentionTime: Int
+    ) async throws -> Bool {
+        try await executor.execute(policy: .updateLocation, operationName: "updateLocations") {
+            try await MiataruAPIClient.updateLocations(
+                serverURL: serverURL,
+                locationData: locationData,
+                enableHistory: enableHistory,
+                retentionTime: retentionTime
+            )
+        }
+    }
+
     private static func ingestVisitorHistoryIfCurrentDevice(_ visitors: [MiataruVisitor], for deviceID: String) async {
         await MainActor.run {
             let requestedDeviceID = normalizedDeviceID(deviceID)

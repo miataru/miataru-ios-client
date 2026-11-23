@@ -18,7 +18,7 @@ Gebruik widgets voor geselecteerde apparaten en vraag Siri of Opdrachten naar de
 
 ## What's New
 ```text
-Betrouwbaarder opstarten na het herstarten van de iPhone. De optionele locatiediagnostiek geeft nu duidelijkere informatie over locatievoorzieningen na wijzigingen in het volgen, zodat een locatie-indicator die zichtbaar blijft beter kan worden onderzocht.
+Locatie-updates in de wachtrij kunnen nu sneller worden verstuurd, ook als je onderweg bent. Miataru verstuurt maximaal tien locaties tegelijk, in de volgorde waarin ze in de wachtrij zijn gezet.
 ```
 
 ## Keywords

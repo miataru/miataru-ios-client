@@ -18,7 +18,7 @@ Usa i widget per i dispositivi selezionati e chiedi a Siri o Comandi l’ultima 
 
 ## What's New
 ```text
-Avvio più affidabile dopo il riavvio dell’iPhone. La diagnostica facoltativa della posizione fornisce informazioni più chiare sui servizi di localizzazione dopo le modifiche al tracciamento, per aiutare a capire perché un indicatore rimane visibile.
+Gli aggiornamenti di posizione in attesa ora possono essere inviati più rapidamente, anche mentre ti sposti. Miataru invia fino a dieci punti alla volta, nell’ordine in cui sono stati messi in coda.
 ```
 
 ## Keywords

@@ -37,6 +37,7 @@ actor LocationUpdateDeliveryCoordinator {
         case failed(Error)
     }
 
+    typealias BulkUpdateSender = (URL, [UpdateLocationPayload], Bool, Int) async throws -> Bool
     typealias UpdateSender = (URL, UpdateLocationPayload, Bool, Int) async throws -> Bool
     typealias VisitorProcessor = (URL, TimeInterval?, Bool) async -> Void
     typealias FlushObserver = (LocationUpdateOutboxItem, String, Date) async -> Void
@@ -85,6 +86,8 @@ actor LocationUpdateDeliveryCoordinator {
     )
 
     private let outboxStore: LocationUpdateOutboxStore
+    private static let maximumLocationsPerRequest = 10
+    private let bulkUpdateSender: BulkUpdateSender?
     private let updateSender: UpdateSender
     private let flushBatchSize: Int
     private let flushInterval: TimeInterval
@@ -111,6 +114,7 @@ actor LocationUpdateDeliveryCoordinator {
         flushInterval: TimeInterval = 60,
         deferredFlushDelay: TimeInterval = 1,
         updateSender: UpdateSender? = nil,
+        bulkUpdateSender: BulkUpdateSender? = nil,
         visitorProcessor: VisitorProcessor? = nil,
         flushObserver: FlushObserver? = nil,
         flushEligibilityProvider: FlushEligibilityProvider? = nil,
@@ -129,6 +133,21 @@ actor LocationUpdateDeliveryCoordinator {
                 retentionTime: retentionTime,
                 retryPolicy: .updateLocation
             )
+        }
+        if let bulkUpdateSender {
+            self.bulkUpdateSender = bulkUpdateSender
+        } else if updateSender == nil {
+            self.bulkUpdateSender = { serverURL, payloads, enableHistory, retentionTime in
+                APIRequestCounter.shared.record(.updateLocation)
+                return try await MiataruAppAPI.updateLocations(
+                    serverURL: serverURL,
+                    locationData: payloads,
+                    enableHistory: enableHistory,
+                    retentionTime: retentionTime
+                )
+            }
+        } else {
+            self.bulkUpdateSender = nil
         }
         self.visitorProcessor = visitorProcessor ?? { serverURL, minimumInterval, processKnownVisitorAlerts in
             let processKnownVisitorAlertsNow = await MainActor.run {
@@ -611,10 +630,13 @@ actor LocationUpdateDeliveryCoordinator {
         var deliveredRequestedKeys = Set<String>()
         var failedRequestedItem: (key: String, result: SubmitResult)?
         while processedCount < flushBatchSize {
-            guard let head = await outboxStore.peekHead() else { break }
+            let requestLimit = bulkUpdateSender == nil ? 1 : Self.maximumLocationsPerRequest
+            let candidates = await outboxStore.peekPrefix(limit: min(requestLimit, flushBatchSize - processedCount))
+            guard let head = candidates.first else { break }
+            let now = Date()
             if !includeDelayedItems,
                let availableAfter = head.availableAfter,
-               availableAfter > Date() {
+               availableAfter > now {
                 scheduleFlush(at: availableAfter, trigger: "\(trigger):delayedHead")
                 break
             }
@@ -630,29 +652,44 @@ actor LocationUpdateDeliveryCoordinator {
 
             do {
                 let effectiveEnableHistory = await effectiveHistoryEnabled(fallback: head.enableHistory)
-                let success = try await updateSender(serverURL, head.payload, effectiveEnableHistory, head.retentionTime)
+                let package = Array(candidates.prefix { item in
+                    item.serverURLString == head.serverURLString
+                        && item.payload.Device == head.payload.Device
+                        && item.payload.DeviceKey == head.payload.DeviceKey
+                        && item.retentionTime == head.retentionTime
+                        && (historyEnabledProvider != nil || item.enableHistory == head.enableHistory)
+                        && (includeDelayedItems || item.availableAfter.map { $0 <= now } != false)
+                })
+                let success: Bool
+                if let bulkUpdateSender, package.count > 1 {
+                    success = try await bulkUpdateSender(serverURL, package.map(\.payload), effectiveEnableHistory, head.retentionTime)
+                } else {
+                    success = try await updateSender(serverURL, head.payload, effectiveEnableHistory, head.retentionTime)
+                }
                 if success {
-                    guard await outboxStore.removeHead(matching: head) else {
-                        debugLog("[LocationUpdateDeliveryCoordinator] Outbox head changed during send; keeping current queue state")
+                    guard await outboxStore.removePrefix(matching: package) else {
+                        debugLog("[LocationUpdateDeliveryCoordinator] Outbox prefix changed during send; keeping current queue state")
                         break
                     }
                     await notifyOutboxDidChange()
-                    processedCount += 1
-                    let wasRequestedBySubmission = requestedDedupeKeys.contains(head.dedupeKey)
-                    if wasRequestedBySubmission {
-                        deliveredRequestedKeys.insert(head.dedupeKey)
-                    }
-                    await notifyOwnLocationUpdateDidSend()
-                    var deliveredItem = head
-                    deliveredItem.enableHistory = effectiveEnableHistory
-                    if !wasRequestedBySubmission {
-                        await flushObserver(deliveredItem, trigger, Date())
-                        Task {
-                            await visitorProcessor(
-                                serverURL,
-                                head.visitorCheckMinimumInterval,
-                                head.processKnownVisitorAlerts
-                            )
+                    processedCount += package.count
+                    for item in package {
+                        let wasRequestedBySubmission = requestedDedupeKeys.contains(item.dedupeKey)
+                        if wasRequestedBySubmission {
+                            deliveredRequestedKeys.insert(item.dedupeKey)
+                        }
+                        await notifyOwnLocationUpdateDidSend()
+                        if !wasRequestedBySubmission {
+                            var deliveredItem = item
+                            deliveredItem.enableHistory = effectiveEnableHistory
+                            await flushObserver(deliveredItem, trigger, Date())
+                            Task {
+                                await visitorProcessor(
+                                    serverURL,
+                                    item.visitorCheckMinimumInterval,
+                                    item.processKnownVisitorAlerts
+                                )
+                            }
                         }
                     }
                     continue

@@ -1112,29 +1112,46 @@ public enum MiataruAPIClient {
                               locationData: UpdateLocationPayload,
                               enableHistory: Bool,
                               retentionTime: Int) async throws -> Bool {
-                                  
-        let url = serverURL.appendingPathComponent("v1/UpdateLocation")
+        try await updateLocations(
+            serverURL: serverURL,
+            locationData: [locationData],
+            enableHistory: enableHistory,
+            retentionTime: retentionTime
+        )
+    }
 
-        var locationDict: [String: Any] = [
-            "Device": locationData.Device,
-            "Timestamp": locationData.Timestamp,
-            "Longitude": locationData.Longitude,
-            "Latitude": locationData.Latitude,
-            "HorizontalAccuracy": locationData.HorizontalAccuracy
-        ]
-        if let deviceKey = locationData.DeviceKey, !deviceKey.isEmpty {
-            locationDict["DeviceKey"] = deviceKey
+    /// Sends a nonempty list of locations in the supplied order and returns the request ACK.
+    public static func updateLocations(
+        serverURL: URL,
+        locationData: [UpdateLocationPayload],
+        enableHistory: Bool,
+        retentionTime: Int
+    ) async throws -> Bool {
+        guard !locationData.isEmpty else { return false }
+        let url = serverURL.appendingPathComponent("v1/UpdateLocation")
+        let locations = locationData.map { locationData in
+            var locationDict: [String: Any] = [
+                "Device": locationData.Device,
+                "Timestamp": locationData.Timestamp,
+                "Longitude": locationData.Longitude,
+                "Latitude": locationData.Latitude,
+                "HorizontalAccuracy": locationData.HorizontalAccuracy
+            ]
+            if let deviceKey = locationData.DeviceKey, !deviceKey.isEmpty {
+                locationDict["DeviceKey"] = deviceKey
+            }
+            if let speed = locationData.Speed { locationDict["Speed"] = speed }
+            if let battery = locationData.BatteryLevel { locationDict["BatteryLevel"] = battery }
+            if let altitude = locationData.Altitude { locationDict["Altitude"] = altitude }
+            return locationDict
         }
-        if let speed = locationData.Speed { locationDict["Speed"] = speed }
-        if let battery = locationData.BatteryLevel { locationDict["BatteryLevel"] = battery }
-        if let altitude = locationData.Altitude { locationDict["Altitude"] = altitude }
 
         let jsonPayload: [String: Any] = [
             "MiataruConfig": [
                 "EnableLocationHistory": String(enableHistory),
                 "LocationDataRetentionTime": String(retentionTime)
             ],
-            "MiataruLocation": [locationDict]
+            "MiataruLocation": locations
         ]
         
         let data = try await performPostRequest(url: url, jsonPayload: jsonPayload)

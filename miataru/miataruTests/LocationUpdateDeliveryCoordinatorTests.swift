@@ -1813,6 +1813,48 @@ struct LocationUpdateDeliveryCoordinatorTests {
         #expect(await store.count() == 0)
     }
 
+    @Test("Outbox sends bounded FIFO packets and retains them until acknowledged")
+    func drainsOutboxInAcknowledgedPackets() async throws {
+        let fileURL = temporaryOutboxURL()
+        defer { try? FileManager.default.removeItem(at: fileURL.deletingLastPathComponent()) }
+
+        let store = LocationUpdateOutboxStore(fileURL: fileURL, maxItems: 40, ttl: nil)
+        let serverURL = try #require(URL(string: "https://example.org"))
+        let timestamps = (1...15).map(String.init)
+        for (index, timestamp) in timestamps.enumerated() {
+            let inserted = await store.enqueue(
+                serverURL: serverURL,
+                payload: payload(timestamp: timestamp),
+                enableHistory: true,
+                retentionTime: index < 12 ? 60 : 120
+            )
+            try #require(inserted)
+        }
+
+        let sender = RecordingPacketSender()
+        let coordinator = LocationUpdateDeliveryCoordinator(
+            outboxStore: store,
+            updateSender: { _, payload, _, _ in await sender.send([payload]) },
+            bulkUpdateSender: { _, payloads, _, _ in await sender.send(payloads) },
+            visitorProcessor: Self.noOpVisitorProcessor,
+            flushObserver: { _, _, _ in }
+        )
+
+        await coordinator.flushOutboxCompletelyNow()
+        #expect(await sender.packets == [Array(timestamps.prefix(10))])
+        let retainedTimestamps = await store.itemsSnapshot().map { $0.payload.Timestamp }
+        #expect(retainedTimestamps == timestamps)
+
+        await coordinator.flushOutboxCompletelyNow()
+        #expect(await sender.packets == [
+            Array(timestamps.prefix(10)),
+            Array(timestamps.prefix(10)),
+            Array(timestamps[10..<12]),
+            Array(timestamps.suffix(3))
+        ])
+        #expect(await store.isEmpty())
+    }
+
     private func payload(
         timestamp: String,
         latitude: Double = 50.0,
@@ -2044,5 +2086,14 @@ private actor BlockingFirstUpdateSender {
     func releaseFirstCall() {
         firstCallContinuation?.resume()
         firstCallContinuation = nil
+    }
+}
+
+private actor RecordingPacketSender {
+    private(set) var packets: [[String]] = []
+
+    func send(_ payloads: [UpdateLocationPayload]) -> Bool {
+        packets.append(payloads.map { $0.Timestamp })
+        return packets.count > 1
     }
 }

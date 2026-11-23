@@ -18,7 +18,7 @@ Käytä valittujen laitteiden widgetejä ja pyydä Siriltä tai Pikakomentoilta 
 
 ## What's New
 ```text
-Käynnistymisen luotettavuutta iPhonen uudelleenkäynnistyksen jälkeen on parannettu. Valinnainen sijaintidiagnostiikka näyttää sijaintipalvelujen tilan aiempaa tarkemmin seuranta-asetusten muutosten jälkeen ja auttaa selvittämään näkyviin jäävää sijainti-ilmaisinta.
+Jonossa olevat sijaintipäivitykset voidaan nyt lähettää nopeammin myös liikkeellä ollessasi. Miataru lähettää enintään kymmenen sijaintipistettä kerrallaan jonotusjärjestyksessä.
 ```
 
 ## Keywords

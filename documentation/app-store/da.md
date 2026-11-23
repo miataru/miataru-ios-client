@@ -18,7 +18,7 @@ Brug widgets til udvalgte enheder, og bed Siri eller Genveje om en enheds senest
 
 ## What's New
 ```text
-Forbedret opstart efter genstart af iPhone. Valgfri lokationsdiagnostik viser nu tydeligere oplysninger om lokationstjenester efter ændringer i sporing, så en lokationsindikator, der bliver ved med at være synlig, kan undersøges nærmere.
+Ventende positionsopdateringer kan nu sendes hurtigere, også mens du bevæger dig. Miataru sender op til ti positioner ad gangen i den rækkefølge, de blev lagt i kø.
 ```
 
 ## Keywords

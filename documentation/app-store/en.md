@@ -18,7 +18,7 @@ Use widgets for selected devices and ask Siri or Shortcuts for a device's last k
 
 ## What's New
 ```text
-Improved startup reliability after restarting the iPhone. Optional location diagnostics now provide clearer information about location services after tracking changes, helping investigate a location indicator that remains visible.
+Pending location updates can now catch up faster while you’re moving. Miataru sends up to ten points at a time, in the order they were queued.
 ```
 
 ## Keywords

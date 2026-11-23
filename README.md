@@ -2,7 +2,7 @@
 
 **miataru** is an open-source iPhone and iPad app for privacy-focused location sharing, device management, and navigation through Miataru servers chosen by the user.
 
-Current checkout: **development version 3.6.3 (build 1)**, iOS deployment target **18.6**, SwiftUI app target plus WidgetKit extension, localized for **da, de, en, es, fi, fr, it, ja, nl, and zh-Hans**.
+Current checkout: **development version 3.6.3 (build 2)**, iOS deployment target **18.6**, SwiftUI app target plus WidgetKit extension, localized for **da, de, en, es, fi, fr, it, ja, nl, and zh-Hans**.
 
 Version 3.6.3 build 1 passed the full `release` gate with 428 tests (416 Unit and 12 UI). The German App Store lists version 3.6.2. [App Store version history](https://apps.apple.com/de/app/miataru-standort-teilen/id717539389)
 

@@ -18,7 +18,7 @@ Utilise des widgets pour les appareils sélectionnés et demande à Siri ou Racc
 
 ## What's New
 ```text
-Démarrage plus fiable après un redémarrage de l’iPhone. Les diagnostics de localisation facultatifs fournissent des informations plus claires sur les services de localisation après une modification du suivi, afin d’examiner un indicateur qui reste visible.
+Les mises à jour de position en attente peuvent désormais être envoyées plus rapidement, même pendant vos déplacements. Miataru envoie jusqu’à dix positions à la fois, dans leur ordre de mise en file d’attente.
 ```
 
 ## Keywords

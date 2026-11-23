@@ -18,7 +18,7 @@ Usa widgets para los dispositivos que elijas y pide a Siri o Atajos la última u
 
 ## What's New
 ```text
-Hemos mejorado la fiabilidad del inicio tras reiniciar el iPhone. Los diagnósticos de ubicación opcionales ofrecen información más clara sobre los servicios de localización después de cambiar el seguimiento, para investigar un indicador que permanece visible.
+Las actualizaciones de ubicación pendientes ahora se envían más rápido, incluso cuando sigues en movimiento. Miataru envía hasta diez puntos a la vez en el orden en que se pusieron en cola.
 ```
 
 ## Keywords

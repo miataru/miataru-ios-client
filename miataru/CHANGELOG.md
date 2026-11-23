@@ -1,4 +1,6 @@
 version 3.6.3
+- Prepared build 2 with matching app and widget metadata.
+- Send queued location updates in FIFO requests of up to ten points so the queue can catch up faster during movement.
 - Prepared development build 1 with matching app and widget metadata.
 - Request a usable fix after a stale or overly coarse background location wake, and retain early Smart fence exits until startup can process them.
 

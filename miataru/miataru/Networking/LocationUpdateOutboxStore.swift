@@ -267,6 +267,12 @@ actor LocationUpdateOutboxStore {
         return items.first
     }
 
+    func peekPrefix(limit: Int) -> [LocationUpdateOutboxItem] {
+        pruneExpiredEntriesIfNeeded()
+        guard !storageUnavailable else { return [] }
+        return Array(items.prefix(limit))
+    }
+
     func removeHead() {
         guard recoverStorageIfNeeded() else { return }
         guard !items.isEmpty else { return }
@@ -274,12 +280,15 @@ actor LocationUpdateOutboxStore {
     }
 
     func removeHead(matching item: LocationUpdateOutboxItem) -> Bool {
-        guard recoverStorageIfNeeded() else { return false }
-        guard let head = items.first,
-              Self.isSameQueuedRecord(head, item) else {
+        removePrefix(matching: [item])
+    }
+
+    func removePrefix(matching sentItems: [LocationUpdateOutboxItem]) -> Bool {
+        guard recoverStorageIfNeeded(), !sentItems.isEmpty, items.count >= sentItems.count,
+              zip(items, sentItems).allSatisfy({ Self.isSameQueuedRecord($0.0, $0.1) }) else {
             return false
         }
-        return commit(Array(items.dropFirst()))
+        return commit(Array(items.dropFirst(sentItems.count)))
     }
 
     func removeAll() {
