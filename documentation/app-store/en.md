@@ -18,10 +18,7 @@ Use widgets for selected devices and ask Siri or Shortcuts for a device's last k
 
 ## What's New
 ```text
-Miataru now sends queued location points in batches of up to ten, in queue order. This helps pending updates catch up while you keep moving.
-
-When the app wakes in the background with a stale or imprecise location, it requests a fresh fix.
-The location permission status for “While Using the App” now appears in your selected language.
+Miataru has a new app icon. Choose from eight seasonal designs or return to the default anytime in Settings → Advanced options → App behavior → App Icon.
 ```
 
 ## Keywords

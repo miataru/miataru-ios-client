@@ -18,10 +18,7 @@ Gebruik widgets voor geselecteerde apparaten en vraag Siri of Opdrachten naar de
 
 ## What's New
 ```text
-Miataru verstuurt wachtende locatiepunten nu in groepen van maximaal tien, in de volgorde van de wachtrij. Zo kan de app de achterstand sneller inhalen terwijl je onderweg bent.
-
-Als de app op de achtergrond actief wordt met een verouderde of onnauwkeurige locatie, vraagt hij een nieuwe meting aan.
-De status voor locatietoegang tijdens gebruik van de app wordt nu weergegeven in je gekozen taal.
+Miataru heeft een nieuw appicoon. Kies in de geavanceerde instellingen een van de acht seizoensontwerpen of ga op elk moment terug naar het standaardicoon.
 ```
 
 ## Keywords

@@ -18,10 +18,7 @@ Usa widgets para los dispositivos que elijas y pide a Siri o Atajos la última u
 
 ## What's New
 ```text
-Miataru envía ahora los puntos de ubicación pendientes en grupos de hasta diez, en el orden de la cola. Así puede ponerse al día más rápido mientras sigues en movimiento.
-
-Si la app se activa en segundo plano con una ubicación antigua o imprecisa, solicita una nueva medición.
-El estado del permiso de ubicación «Al usar la app» ahora se muestra en el idioma que hayas elegido.
+Miataru estrena icono. En las opciones avanzadas puedes elegir entre ocho diseños de temporada y volver al icono predeterminado cuando quieras.
 ```
 
 ## Keywords

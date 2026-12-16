@@ -105,6 +105,31 @@ final class ExtendedUITests: XCTestCase {
 
         XCTAssertTrue(waitForElementByScrollingUp(in: app, element: pulsingToggle, maxSwipes: 8), "Moved advanced toggle should be reachable on the advanced options screen")
         XCTAssertFalse(app.alerts.firstMatch.exists, "Unexpected alert after opening advanced options")
+
+        let iconLink = app.buttons["settings_app_icon"].firstMatch
+        XCTAssertTrue(iconLink.waitForHittable(timeout: 5))
+        tapElement(iconLink)
+
+        let standardIcon = app.buttons["settings_app_icon_Miataru"]
+        let winterIcon = app.buttons["settings_app_icon_Miataru-Winter"]
+        XCTAssertTrue(standardIcon.waitForHittable(timeout: 5))
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "settings_app_icon_Miataru")).count, 9)
+        let confirmation = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            .alerts.buttons["OK"].firstMatch
+        if !standardIcon.isSelected {
+            standardIcon.tap()
+            if confirmation.waitForExistence(timeout: 5) { confirmation.tap() }
+        }
+        XCTAssertTrue(standardIcon.waitForSelected(timeout: 10), app.debugDescription)
+
+        XCTAssertTrue(winterIcon.waitForHittable(timeout: 5))
+        winterIcon.tap()
+        if confirmation.waitForExistence(timeout: 5) { confirmation.tap() }
+        XCTAssertTrue(winterIcon.waitForSelected(timeout: 10), app.debugDescription)
+
+        standardIcon.tap()
+        if confirmation.waitForExistence(timeout: 5) { confirmation.tap() }
+        XCTAssertTrue(standardIcon.waitForSelected(timeout: 10), app.debugDescription)
     }
 
     @MainActor

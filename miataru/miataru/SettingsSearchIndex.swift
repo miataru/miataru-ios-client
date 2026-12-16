@@ -95,6 +95,7 @@ enum SettingsSearchIndex {
             advanced("frequent_background_location_delivery_mode_title", "LocationTracking", ["delivery", "übertragung", "send interval", "intervall"], .tracking),
             advanced("frequent_background_visitor_check_interval_title", "LocationTracking", ["visitor check", "besucher prüfen"], .tracking),
             advanced("known_visitor_notification_cooldown_title", "LocationTracking", ["cooldown", "abklingzeit", "notification interval", "benachrichtigungsintervall"], .tracking),
+            advanced("app_icon_title", "SettingsDiagnostics", []),
             advanced("pulsating_map_markers", "LocationTracking", ["pulse", "pulsieren", "marker animation"]),
             advanced("indicate_location_accuracy", "LocationTracking", ["accuracy circle", "genauigkeitskreis"]),
             advanced("show_offscreen_arrows_for_other_devices", "MapNavigationHistory", ["offscreen", "außerhalb", "arrows", "pfeile"]),

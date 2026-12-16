@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="Pin-Pigment" gradientUnits="userSpaceOnUse" x1="512" y1="155" x2="512" y2="918">
+      <stop offset="0" stop-color="#0295F3" />
+      <stop offset="0.46" stop-color="#0158A7" />
+      <stop offset="0.77" stop-color="#0465B6" />
+      <stop offset="1" stop-color="#076FC2" />
+    </linearGradient>
+  </defs>
+  <path d="M512 155 C368 155 252 271 252 415 C252 539 348 690 512 918 C676 690 772 539 772 415 C772 271 656 155 512 155 Z" id="Pin-Teardrop" fill="url(#Pin-Pigment)" />
+</svg>

@@ -1,3 +1,6 @@
+version 3.7
+- Updated the default app icon and added eight seasonal alternatives with previews under Advanced options → App behavior → App Icon.
+
 version 3.6.3
 - Prepared development build 3 with matching app and widget metadata.
 - Localized the While Using the App permission status in all supported languages.

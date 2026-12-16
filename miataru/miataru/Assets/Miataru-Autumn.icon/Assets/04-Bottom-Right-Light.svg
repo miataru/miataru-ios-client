@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="Bottom-Right-Copper" gradientUnits="userSpaceOnUse" x1="820" y1="920" x2="896" y2="838">
+      <stop offset="0" stop-color="#D65B25" />
+      <stop offset="1" stop-color="#F89F59" />
+    </linearGradient>
+  </defs>
+  <path d="M795 920 Q828 840 927 841 Q897 930 795 920 Z" fill="url(#Bottom-Right-Copper)" />
+  <path d="M789 927 Q820 892 888 868 Q843 887 797 928 Z" fill="#B94D27" />
+</svg>

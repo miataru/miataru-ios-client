@@ -217,6 +217,14 @@ struct iPhone_AdvancedOptionsView: View {
             }
 
             Section(header: Text("app_behaviour", tableName: "SettingsDiagnostics")) {
+                NavigationLink {
+                    AppIconSettingsView()
+                } label: {
+                    Text("app_icon_title", tableName: "SettingsDiagnostics")
+                }
+                .id(SettingsSearchIndex.anchor("app_icon_title"))
+                .accessibilityIdentifier("settings_app_icon")
+
                 Toggle(String(localized: "pulsating_map_markers", table: "LocationTracking"), isOn: $settings.pulsingMapMarkers)
                     .accessibilityIdentifier("settings_pulsing_map_markers_toggle")
                     .id(SettingsSearchIndex.anchor("pulsating_map_markers"))

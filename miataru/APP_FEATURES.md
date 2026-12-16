@@ -213,6 +213,7 @@ This document describes the current user-facing and developer-facing feature set
 
 - Localized Settings search finds individual root and Advanced Options controls and routes to the owning control; unavailable controls explain their prerequisite.
 - Root settings cover tracking/history, unknown visitor alerts, DeviceKey, Smart/manual frequent background access, allowed-device-list entry, app behavior, map type/zoom, navigation transport, server URL, Advanced Options, and Location Tracking Details.
+- Under Advanced Options → App behavior → App Icon, users can choose the default Miataru icon or one of eight seasonal alternatives. The list previews each icon in the current light or dark appearance. iOS stores the selection.
 - Advanced Options include tracking accuracy/sensitivity, Smart frequent threshold/detection/inactivity options, optional Smart mode-change notifications, manual frequent background details, marker effects, accuracy indicators, off-screen arrows, device-list refresh, speed labels, outbox policy, map update intervals, reverse geocoding threshold, route auto-update, and route progress.
 - Smart frequent controls are locked with explanatory copy while manual frequent background updates are active, because manual mode is the effective override until users turn it off.
 - System Settings also exposes the same registered defaults through `Settings.bundle`.

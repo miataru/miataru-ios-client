@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="Top-Left-Autumn" gradientUnits="userSpaceOnUse" x1="134" y1="92" x2="209" y2="245">
+      <stop offset="0" stop-color="#F6943F" />
+      <stop offset="1" stop-color="#BA421C" />
+    </linearGradient>
+  </defs>
+  <path d="M193 253 L181 209 L123 225 L130 206 L76 176 L95 167 L81 132 L117 139 L125 120 L153 148 L132 84 L155 96 L165 62 L190 93 L207 76 L205 145 L225 110 L234 126 L268 109 L265 144 L284 147 L239 189 L250 205 L194 206 L205 251 Z" fill="url(#Top-Left-Autumn)" />
+  <path d="M181 209 L165 105 L194 206 L205 251 L193 253 Z" fill="#C75621" />
+</svg>
