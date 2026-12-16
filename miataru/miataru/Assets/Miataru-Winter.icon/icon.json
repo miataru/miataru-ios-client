@@ -1,154 +1,189 @@
 {
-  "fill-specializations": [
+  "fill-specializations" : [
     {
-      "value": {
-        "linear-gradient": [
-          "srgb:0.870588,0.956863,1.000000,1.000000",
-          "srgb:0.701961,0.803922,0.960784,1.000000"
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.87059,0.95686,1.00000,1.00000",
+          "srgb:0.70196,0.80392,0.96078,1.00000"
         ],
-        "orientation": {
-          "start": {
-            "x": 0.14,
-            "y": 0.015
+        "orientation" : {
+          "start" : {
+            "x" : 0.14,
+            "y" : 0.015
           },
-          "stop": {
-            "x": 0.84,
-            "y": 0.985
+          "stop" : {
+            "x" : 0.84,
+            "y" : 0.985
           }
         }
       }
     },
     {
-      "appearance": "dark",
-      "value": {
-        "linear-gradient": [
-          "srgb:0.125490,0.333333,0.501961,1.000000",
-          "srgb:0.035294,0.145098,0.313725,1.000000"
+      "appearance" : "dark",
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.12549,0.33333,0.50196,1.00000",
+          "srgb:0.03529,0.14510,0.31372,1.00000"
         ],
-        "orientation": {
-          "start": {
-            "x": 0.14,
-            "y": 0.015
+        "orientation" : {
+          "start" : {
+            "x" : 0.14,
+            "y" : 0.015
           },
-          "stop": {
-            "x": 0.84,
-            "y": 0.985
+          "stop" : {
+            "x" : 0.84,
+            "y" : 0.985
           }
         }
       }
     }
   ],
-  "groups": [
+  "groups" : [
     {
-      "name": "01  ·  Pin",
-      "layers": [
+      "layers" : [
         {
-          "name": "Standortpin",
-          "blend-mode": "normal",
-          "image-name-specializations": [
+          "hidden-specializations" : [
             {
-              "value": "01-Pin-Light.svg"
+              "value" : false
             },
             {
-              "appearance": "dark",
-              "value": "01-Pin-Dark.svg"
+              "appearance" : "dark",
+              "value" : true
             }
           ],
-          "glass": true,
-          "hidden": false
-        }
-      ],
-      "lighting": "combined",
-      "blur-material": 0,
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.14
-      },
-      "specular": false,
-      "translucency": {
-        "enabled": false,
-        "value": 0.0
-      }
-    },
-    {
-      "name": "02  ·  M",
-      "layers": [
-        {
-          "name": "Origami M",
-          "blend-mode": "normal",
-          "image-name-specializations": [
-            {
-              "value": "02-Folded-M-Light.svg"
-            },
-            {
-              "appearance": "dark",
-              "value": "02-Folded-M-Dark.svg"
-            }
-          ],
-          "glass": true,
-          "hidden": false
-        }
-      ],
-      "lighting": "combined",
-      "blur-material": 0,
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.26
-      },
-      "specular": true,
-      "translucency": {
-        "enabled": false,
-        "value": 0.0
-      }
-    },
-    {
-      "name": "03  ·  Winter",
-      "layers": [
-        {
-          "name": "Snowflake",
-          "blend-mode": "normal",
-          "image-name-specializations": [
-            {
-              "value": "03-Top-Left-Light.svg"
-            },
-            {
-              "appearance": "dark",
-              "value": "03-Top-Left-Dark.svg"
-            }
-          ],
-          "glass": false,
-          "hidden": false
+          "image-name" : "LowerLight.svg",
+          "name" : "Lower Light"
         },
         {
-          "name": "Ice stars",
-          "blend-mode": "normal",
-          "image-name-specializations": [
+          "hidden-specializations" : [
             {
-              "value": "04-Bottom-Right-Light.svg"
+              "value" : true
             },
             {
-              "appearance": "dark",
-              "value": "04-Bottom-Right-Dark.svg"
+              "appearance" : "dark",
+              "value" : false
             }
           ],
-          "glass": false,
-          "hidden": false
+          "image-name" : "LowerDark.svg",
+          "name" : "Lower Dark"
+        },
+        {
+          "hidden-specializations" : [
+            {
+              "value" : false
+            },
+            {
+              "appearance" : "dark",
+              "value" : true
+            }
+          ],
+          "image-name" : "UpperLight.svg",
+          "name" : "Upper Light"
+        },
+        {
+          "hidden-specializations" : [
+            {
+              "value" : true
+            },
+            {
+              "appearance" : "dark",
+              "value" : false
+            }
+          ],
+          "image-name" : "UpperDark.svg",
+          "name" : "Upper Dark"
         }
       ],
-      "lighting": "combined",
-      "blur-material": 0,
-      "shadow": {
-        "kind": "none",
-        "opacity": 0
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0
       },
-      "specular": false,
-      "translucency": {
-        "enabled": false,
-        "value": 0.0
+      "specular" : false,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    },
+    {
+      "layers" : [
+        {
+          "hidden-specializations" : [
+            {
+              "value" : false
+            },
+            {
+              "appearance" : "dark",
+              "value" : true
+            }
+          ],
+          "image-name" : "MLight.svg",
+          "name" : "M Light"
+        },
+        {
+          "hidden-specializations" : [
+            {
+              "value" : true
+            },
+            {
+              "appearance" : "dark",
+              "value" : false
+            }
+          ],
+          "image-name" : "MDark.svg",
+          "name" : "M Dark"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.26
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    },
+    {
+      "layers" : [
+        {
+          "hidden-specializations" : [
+            {
+              "value" : false
+            },
+            {
+              "appearance" : "dark",
+              "value" : true
+            }
+          ],
+          "image-name" : "PinLight.svg",
+          "name" : "Pin Light"
+        },
+        {
+          "hidden-specializations" : [
+            {
+              "value" : true
+            },
+            {
+              "appearance" : "dark",
+              "value" : false
+            }
+          ],
+          "image-name" : "PinDark.svg",
+          "name" : "Pin Dark"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.14
+      },
+      "specular" : false,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
       }
     }
   ],
-  "supported-platforms": {
-    "squares": "shared"
+  "supported-platforms" : {
+    "squares" : "shared"
   }
 }

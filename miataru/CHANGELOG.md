@@ -1,4 +1,5 @@
 version 3.7
+- Replaced all nine Icon Composer documents with the corrected versions in build 5.
 - Updated the default app icon and added eight seasonal alternatives with previews under Advanced options → App behavior → App Icon.
 
 version 3.6.3

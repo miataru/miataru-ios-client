@@ -1,108 +1,124 @@
 {
-  "fill-specializations": [
+  "fill-specializations" : [
     {
-      "value": {
-        "linear-gradient": [
-          "srgb:0.545098,0.894118,0.988235,1.000000",
-          "srgb:0.270588,0.741176,0.941176,1.000000"
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.54510,0.89412,0.98823,1.00000",
+          "srgb:0.27059,0.74118,0.94118,1.00000"
         ],
-        "orientation": {
-          "start": {
-            "x": 0.25,
-            "y": 0
+        "orientation" : {
+          "start" : {
+            "x" : 0.25,
+            "y" : 0
           },
-          "stop": {
-            "x": 0.75,
-            "y": 1
+          "stop" : {
+            "x" : 0.75,
+            "y" : 1
           }
         }
       }
     },
     {
-      "appearance": "dark",
-      "value": {
-        "linear-gradient": [
-          "srgb:0.094118,0.333333,0.509804,1.000000",
-          "srgb:0.031373,0.141176,0.329412,1.000000"
+      "appearance" : "dark",
+      "value" : {
+        "linear-gradient" : [
+          "srgb:0.09412,0.33333,0.50980,1.00000",
+          "srgb:0.03137,0.14118,0.32941,1.00000"
         ],
-        "orientation": {
-          "start": {
-            "x": 0.25,
-            "y": 0
+        "orientation" : {
+          "start" : {
+            "x" : 0.25,
+            "y" : 0
           },
-          "stop": {
-            "x": 0.75,
-            "y": 1
+          "stop" : {
+            "x" : 0.75,
+            "y" : 1
           }
         }
       }
     }
   ],
-  "groups": [
+  "groups" : [
     {
-      "name": "01  ·  Pin",
-      "layers": [
+      "layers" : [
         {
-          "name": "Standortpin",
-          "blend-mode": "normal",
-          "image-name-specializations": [
+          "hidden-specializations" : [
             {
-              "value": "01-Pin-Light.svg"
+              "value" : false
             },
             {
-              "appearance": "dark",
-              "value": "01-Pin-Dark.svg"
+              "appearance" : "dark",
+              "value" : true
             }
           ],
-          "glass": true,
-          "hidden": false
+          "image-name" : "MLight.svg",
+          "name" : "M Light"
+        },
+        {
+          "hidden-specializations" : [
+            {
+              "value" : true
+            },
+            {
+              "appearance" : "dark",
+              "value" : false
+            }
+          ],
+          "image-name" : "MDark.svg",
+          "name" : "M Dark"
         }
       ],
-      "lighting": "combined",
-      "blur-material": 0,
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.14
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.26
       },
-      "specular": false,
-      "translucency": {
-        "enabled": false,
-        "value": 0.0
+      "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
       }
     },
     {
-      "name": "02  ·  M",
-      "layers": [
+      "layers" : [
         {
-          "name": "Origami M",
-          "blend-mode": "normal",
-          "image-name-specializations": [
+          "hidden-specializations" : [
             {
-              "value": "02-Folded-M-Light.svg"
+              "value" : false
             },
             {
-              "appearance": "dark",
-              "value": "02-Folded-M-Dark.svg"
+              "appearance" : "dark",
+              "value" : true
             }
           ],
-          "glass": true,
-          "hidden": false
+          "image-name" : "PinLight.svg",
+          "name" : "Pin Light"
+        },
+        {
+          "hidden-specializations" : [
+            {
+              "value" : true
+            },
+            {
+              "appearance" : "dark",
+              "value" : false
+            }
+          ],
+          "image-name" : "PinDark.svg",
+          "name" : "Pin Dark"
         }
       ],
-      "lighting": "combined",
-      "blur-material": 0,
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.26
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.14
       },
-      "specular": true,
-      "translucency": {
-        "enabled": false,
-        "value": 0.0
+      "specular" : false,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
       }
     }
   ],
-  "supported-platforms": {
-    "squares": "shared"
+  "supported-platforms" : {
+    "squares" : "shared"
   }
 }

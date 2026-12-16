@@ -1,40 +1,49 @@
-# Miataru · Variante A
+# Miataru · Variante A · Version 3
 
-Das Standardmotiv zeigt das gefaltete weiße M vor einem blauen Standortpin. Die acht Saisonmotive lassen etwas mehr Platz für die beiden kleinen Eckmotive. Die Formen und Farbverläufe wurden nach den Entwürfen als Vektoren neu gezeichnet.
+Entpacke das ZIP in einen neuen Ordner. Öffne zuerst **IconComposer/Miataru.icon** in Icon Composer. Die Datei enthält das Standardmotiv. Das weiße M sollte vor dem blauen Pin stehen. Wechsle zwischen Default und Dark, bevor du vorhandene Pakete in Xcode ersetzt.
 
-## Dateien
+## Was geändert wurde
 
-- **IconComposer** enthält neun eigenständige `.icon`-Pakete. Jedes Paket enthält die helle Standarddarstellung und die dunkle Variante. Pin und M liegen in eigenen Gruppen. Bei den saisonalen Motiven lassen sich die zwei kleinen Illustrationen in einer weiteren Gruppe einzeln bearbeiten. Den Hintergrundverlauf kannst du am Dokument ändern.
-- **SVG/Light** und **SVG/Dark** enthalten je neun eigenständige SVG-Dateien mit einer Zeichenfläche von 1024 × 1024. Alle Formen und Verläufe sind eingebettet. Du brauchst keine Schriften oder verknüpften Bilder.
-- **Miataru-Vorschau.png** zeigt die gerenderten SVGs mit einer angenäherten Homescreen-Maske. Links steht in jedem Paar die helle Fassung, rechts die dunkle.
-- **Miataru-Icons.xcconfig** enthält die zwei optionalen Build-Einstellungen für das App-Target.
+Alle neun Pakete verwenden für jede Ebene eine direkte Referenz auf eine SVG-Datei. Hell und Dunkel wechseln über die Sichtbarkeit der Ebenen. Die Reihenfolge aus Version 2 bleibt erhalten. Der Pin liegt unter dem M. Felder für die Interpretation unmarkierter SVG-Farben, Materialunschärfe, Lichtmodus und Mischmodus entfallen. Die Farbverläufe und Pfade der SVG-Dateien sind identisch mit Version 2.
 
-Die Vektordateien füllen die quadratische Arbeitsfläche bis zum Rand. Das System rundet die Ecken. In den eigenständigen SVGs sind weiche Schatten als SVG-Filter angelegt. In den `.icon`-Paketen übernimmt Icon Composer die Schatten und die Lichtkante des M. Das Ergebnis kann dadurch je nach System und Beleuchtung leicht von der Vorschau abweichen. Für Mono, Tinted und Clear gelten die automatischen Ableitungen.
+Die genaue Ursache der gemeldeten Formatmeldung ist offen. Die SVGs, Ebenen, Dateiverweise und beide Erscheinungsbilder wurden außerhalb von Xcode geprüft. Die Vorschau zeigt die statische SVG-Darstellung. Die Prüfung mit Apples Werkzeugen auf macOS steht noch aus.
 
-## Einbau in Xcode
+## Falls der Formatfehler erneut erscheint
 
-1. Öffne nach dem Entpacken zuerst `IconComposer/Miataru.icon` in Icon Composer. Prüfe Default, Dark und Mono in der iPhone- und iPad-Vorschau.
-2. Ziehe die neun vollständigen `.icon`-Pakete aus dem Finder in den Xcode-Projektnavigator und ordne sie dem App-Target zu. Lass den Ordner `Assets` und die Datei `icon.json` jeweils im Paket.
-3. Setze im App-Target **Primary App Icon Set Name** auf `Miataru`. Trage unter **Alternate App Icon Sets** die acht alternativen Namen ohne Dateiendung ein. Die beiden Werte stehen in der beiliegenden `.xcconfig`. Übernimm sie bei Bedarf in deine bestehende Konfiguration. Beachte bereits vorhandene Alternativicons und mögliche Überschreibungen auf Target-Ebene.
-4. Erstelle einen Build und teste auf einem Gerät den Wechsel vom Standardicon zu einem saisonalen Icon und zurück. Beim Wechsel über `UIApplication.shared.setAlternateIconName` verwendest du den Namen aus der letzten Spalte als Zeichenkette. Für das Standardicon übergibst du den Swift-Wert `nil`.
+- Öffne **Einzelmodi.zip** und darin **Light/Miataru.icon**. Die Pakete unter Light und Dark enthalten separat bearbeitbare PNG-Ebenen, einen einfachen Hintergrundverlauf und je ein festes Farbschema. Sie kommen ohne umschaltbare Ebenen aus. Die Hintergrundrichtung und die Materialdarstellung können von der Hauptfassung abweichen. Verwende diese Pakete als alternative Bearbeitungsgrundlage. Die Namen in Light und Dark sind gleich.
+- Falls du direkt in Xcode weiterarbeiten willst, nutze **Xcode-Alternative/Miataru.xcassets**. Der Katalog enthält alle neun Icons in je zwei Darstellungen mit 1024 × 1024 Pixeln. In der dunklen Variante ist die Hintergrundfläche transparent, damit iOS seinen eigenen Hintergrund verwenden kann. Die Xcode-Fassung hat keine einzeln bearbeitbaren Ebenen.
+- Binde pro Icon-Namen nur eine Quelle im App-Target ein. Vermeide insbesondere gleichnamige Einträge aus dem Asset-Katalog und den Composer-Paketen im selben Target.
 
-| Motiv | Paket | Wert für den Wechsel |
-| --- | --- | --- |
-| Standard | `Miataru.icon` | `nil` |
-| Frühling | `Miataru-Spring.icon` | `Miataru-Spring` |
-| Sommer | `Miataru-Summer.icon` | `Miataru-Summer` |
-| Herbst | `Miataru-Autumn.icon` | `Miataru-Autumn` |
-| Winter | `Miataru-Winter.icon` | `Miataru-Winter` |
-| Weihnachten | `Miataru-Christmas.icon` | `Miataru-Christmas` |
-| Halloween | `Miataru-Halloween.icon` | `Miataru-Halloween` |
-| Neujahr | `Miataru-NewYear.icon` | `Miataru-NewYear` |
-| Sakura | `Miataru-Sakura.icon` | `Miataru-Sakura` |
+## Optionaler Test auf dem Mac
 
-## Prüfung
+Öffne im entpackten Hauptordner ein Terminal und starte
 
-Alle vollständigen SVGs und Ebenendateien wurden gerendert. Die Verweise in den neun JSON-Dokumenten, die Geometrie, Farbverläufe und die Deckung der Varianten wurden miteinander abgeglichen. Der native Öffnungs- und Build-Test mit Icon Composer und Xcode auf macOS steht noch aus.
+```sh
+zsh Icon-Test.zsh
+```
 
-## Apple-Dokumentation
+Das Skript verwendet das lokal installierte Apple-Werkzeug `ictool`. Es legt im entpackten Ordner ein neues Verzeichnis `Test-…` mit PNG-Vorschauen und `Ergebnis.txt` an. Es ändert weder dein Xcode-Projekt noch die Originaldateien und überträgt keine Daten. Falls ein Hauptpaket abgelehnt wird, entpackt es die Einzelmodi im Testordner und prüft diese ebenfalls. Es endet in diesem Fall mit Status 1, auch wenn die Einzelmodi funktionieren. Status 2 bedeutet, dass die Testumgebung unvollständig ist.
 
-- [Icon Composer und Xcode](https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer)
-- [Alternative App-Icons einrichten](https://developer.apple.com/documentation/xcode/configuring-your-app-to-use-alternate-app-icons)
+Das Skript bevorzugt eine separat installierte Version von Icon Composer. Über die Umgebungsvariable `ICTOOL` lässt sich die ausführbare Datei einer bestimmten Installation auswählen. Bei einer Fehlermeldung sind die Versionsangabe und der erste Fehlerblock in `Ergebnis.txt` hilfreich.
+
+## Xcode
+
+Ziehe entweder die neun Pakete unter **IconComposer** oder den einzelnen Asset-Katalog in den Projektnavigator und ordne sie dem App-Target zu. Die Einstellung **Primary App Icon Set Name** bleibt `Miataru`. Die Namen unter **Alternate App Icon Sets** stehen zusätzlich in der mitgelieferten `Miataru-Icons.xcconfig`. Bestehende Einstellungen aus Version 2 können bleiben.
+
+| Motiv | Name in Xcode |
+| --- | --- |
+| Standard | Miataru |
+| Frühling | Miataru-Spring |
+| Sommer | Miataru-Summer |
+| Herbst | Miataru-Autumn |
+| Winter | Miataru-Winter |
+| Weihnachten | Miataru-Christmas |
+| Halloween | Miataru-Halloween |
+| Neujahr | Miataru-NewYear |
+| Sakura | Miataru-Sakura |
+
+## Referenzen
+
+- [Apple · Arbeiten mit Icon Composer](https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer)
+- [Apple · App-Icons im Asset-Katalog](https://developer.apple.com/documentation/xcode/configuring-your-app-icon)
+- [Apple · Alternative App-Icons](https://developer.apple.com/documentation/xcode/configuring-your-app-to-use-alternate-app-icons)
