@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="Top-Left-Holly" gradientUnits="userSpaceOnUse" x1="90" y1="105" x2="213" y2="225">
+      <stop offset="0" stop-color="#86D958" />
+      <stop offset="1" stop-color="#1EAF74" />
+    </linearGradient>
+    <linearGradient id="Top-Left-Cranberry" gradientUnits="userSpaceOnUse" x1="151" y1="161" x2="218" y2="259">
+      <stop offset="0" stop-color="#FF6867" />
+      <stop offset="1" stop-color="#D91938" />
+    </linearGradient>
+  </defs>
+  <path d="M173 176 Q191 134 172 114 Q202 115 207 76 Q228 103 253 91 Q238 120 265 142 Q236 149 241 178 Q212 165 198 201 Z" fill="url(#Top-Left-Holly)" />
+  <path d="M167 164 Q139 168 124 145 Q114 174 76 167 Q97 187 74 214 Q107 207 114 240 Q130 219 163 222 L183 192 Z" fill="url(#Top-Left-Holly)" />
+  <circle cx="168" cy="185" r="21" fill="url(#Top-Left-Cranberry)" />
+  <circle cx="213" cy="195" r="21" fill="url(#Top-Left-Cranberry)" />
+  <circle cx="184" cy="229" r="22" fill="url(#Top-Left-Cranberry)" />
+</svg>

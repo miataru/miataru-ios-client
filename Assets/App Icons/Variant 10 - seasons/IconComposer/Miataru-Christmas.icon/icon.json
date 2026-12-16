@@ -1,0 +1,155 @@
+{
+  "color-space-for-untagged-svg-colors": "srgb",
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:1.000000,0.984314,0.827451,1.000000",
+          "srgb:0.725490,0.921569,0.847059,1.000000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.14,
+            "y": 0.015
+          },
+          "stop": {
+            "x": 0.84,
+            "y": 0.985
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.152941,0.356863,0.258824,1.000000",
+          "srgb:0.047059,0.184314,0.168627,1.000000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.14,
+            "y": 0.015
+          },
+          "stop": {
+            "x": 0.84,
+            "y": 0.985
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "01  ·  Pin",
+      "layers": [
+        {
+          "name": "Standortpin",
+          "blend-mode": "normal",
+          "image-name-specializations": [
+            {
+              "value": "01-Pin-Light.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "01-Pin-Dark.svg"
+            }
+          ],
+          "glass": true,
+          "hidden": false
+        }
+      ],
+      "lighting": "combined",
+      "blur-material": 0,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.14
+      },
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    },
+    {
+      "name": "02  ·  M",
+      "layers": [
+        {
+          "name": "Origami M",
+          "blend-mode": "normal",
+          "image-name-specializations": [
+            {
+              "value": "02-Folded-M-Light.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "02-Folded-M-Dark.svg"
+            }
+          ],
+          "glass": true,
+          "hidden": false
+        }
+      ],
+      "lighting": "combined",
+      "blur-material": 0,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.26
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    },
+    {
+      "name": "03  ·  Weihnachten",
+      "layers": [
+        {
+          "name": "Holly",
+          "blend-mode": "normal",
+          "image-name-specializations": [
+            {
+              "value": "03-Top-Left-Light.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "03-Top-Left-Dark.svg"
+            }
+          ],
+          "glass": false,
+          "hidden": false
+        },
+        {
+          "name": "Star",
+          "blend-mode": "normal",
+          "image-name-specializations": [
+            {
+              "value": "04-Bottom-Right-Light.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "04-Bottom-Right-Dark.svg"
+            }
+          ],
+          "glass": false,
+          "hidden": false
+        }
+      ],
+      "lighting": "combined",
+      "blur-material": 0,
+      "shadow": {
+        "kind": "none",
+        "opacity": 0
+      },
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

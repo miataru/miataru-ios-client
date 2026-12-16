@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="Background-Sky" gradientUnits="userSpaceOnUse" x1="143.36" y1="15.36" x2="860.16" y2="1008.64">
+      <stop offset="0" stop-color="#237B8B" />
+      <stop offset="1" stop-color="#08305A" />
+    </linearGradient>
+    <linearGradient id="Pin-Pigment" gradientUnits="userSpaceOnUse" x1="512" y1="155" x2="512" y2="918">
+      <stop offset="0" stop-color="#00CBD0" />
+      <stop offset="0.46" stop-color="#007E9F" />
+      <stop offset="0.77" stop-color="#0098B3" />
+      <stop offset="1" stop-color="#00ADC3" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Left-Outer" gradientUnits="userSpaceOnUse" x1="276" y1="265" x2="134" y2="766">
+      <stop offset="0" stop-color="#F2FAFC" />
+      <stop offset="0.55" stop-color="#D8F0F6" />
+      <stop offset="0.83" stop-color="#F2FAFC" />
+      <stop offset="1" stop-color="#FBFDFE" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Left-Bevel" gradientUnits="userSpaceOnUse" x1="345" y1="497" x2="256" y2="791">
+      <stop offset="0" stop-color="#97D7E7" />
+      <stop offset="0.52" stop-color="#D1EDF5" />
+      <stop offset="1" stop-color="#F9FDFE" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Left-Seam" gradientUnits="userSpaceOnUse" x1="350" y1="469" x2="279" y2="494">
+      <stop offset="0" stop-color="#61C2DB" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="#61C2DB" stop-opacity="0.13" />
+      <stop offset="1" stop-color="#61C2DB" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Right-Outer" gradientUnits="userSpaceOnUse" x1="748" y1="265" x2="890" y2="766">
+      <stop offset="0" stop-color="#F2FAFC" />
+      <stop offset="0.55" stop-color="#D8F0F6" />
+      <stop offset="0.83" stop-color="#F2FAFC" />
+      <stop offset="1" stop-color="#FBFDFE" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Right-Bevel" gradientUnits="userSpaceOnUse" x1="679" y1="497" x2="768" y2="791">
+      <stop offset="0" stop-color="#97D7E7" />
+      <stop offset="0.52" stop-color="#D1EDF5" />
+      <stop offset="1" stop-color="#F9FDFE" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Right-Seam" gradientUnits="userSpaceOnUse" x1="674" y1="469" x2="745" y2="494">
+      <stop offset="0" stop-color="#61C2DB" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="#61C2DB" stop-opacity="0.13" />
+      <stop offset="1" stop-color="#61C2DB" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="Folded-M-East-Silk" gradientUnits="userSpaceOnUse" x1="512" y1="265" x2="512" y2="839">
+      <stop offset="0" stop-color="#FCFEFE" />
+      <stop offset="0.3" stop-color="#F6FBFD" />
+      <stop offset="0.54" stop-color="#E3F4F9" />
+      <stop offset="0.77" stop-color="#D4EEF5" />
+      <stop offset="1" stop-color="#EDF8FB" />
+    </linearGradient>
+    <linearGradient id="Folded-M-West-Silk" gradientUnits="userSpaceOnUse" x1="512" y1="265" x2="512" y2="839">
+      <stop offset="0" stop-color="#FCFEFE" />
+      <stop offset="0.3" stop-color="#F6FBFD" />
+      <stop offset="0.54" stop-color="#E3F4F9" />
+      <stop offset="0.77" stop-color="#C0E7F1" />
+      <stop offset="1" stop-color="#DBF1F7" />
+    </linearGradient>
+    <linearGradient id="Top-Left-Sunshine" gradientUnits="userSpaceOnUse" x1="177" y1="122" x2="177" y2="222">
+      <stop offset="0" stop-color="#FFD948" />
+      <stop offset="1" stop-color="#FFAA0B" />
+    </linearGradient>
+    <linearGradient id="Bottom-Right-Sea" gradientUnits="userSpaceOnUse" x1="813" y1="856" x2="916" y2="926">
+      <stop offset="0" stop-color="#9FEFFF" />
+      <stop offset="1" stop-color="#EFFCFF" />
+    </linearGradient>
+    <filter id="Depth-Pin" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="19" result="Soft" />
+      <feOffset in="Soft" dx="0" dy="12" result="Offset" />
+      <feColorMatrix in="Offset" type="matrix" values="0 0 0 0 0.0000  0 0 0 0 0.3255  0 0 0 0 0.3804  0 0 0 0.170 0" result="Shadow" />
+      <feMerge>
+        <feMergeNode in="Shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="Depth-Folded-M" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="Soft" />
+      <feOffset in="Soft" dx="0" dy="10" result="Offset" />
+      <feColorMatrix in="Offset" type="matrix" values="0 0 0 0 0.0000  0 0 0 0 0.3255  0 0 0 0 0.3804  0 0 0 0.340 0" result="Shadow" />
+      <feMerge>
+        <feMergeNode in="Shadow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <g id="Background">
+    <path d="M0 0 H1024 V1024 H0 Z" fill="url(#Background-Sky)" />
+  </g>
+  <g id="Pin" filter="url(#Depth-Pin)">
+    <path d="M512 155 C368 155 252 271 252 415 C252 539 348 690 512 918 C676 690 772 539 772 415 C772 271 656 155 512 155 Z" id="Pin-Teardrop" fill="url(#Pin-Pigment)" />
+  </g>
+  <g id="Folded-M" filter="url(#Depth-Folded-M)">
+    <path d="M134 766 L276 265 L312 265 L366 451 L350 469 L274 766 Z" id="Folded-M-Left-Panel" fill="url(#Folded-M-Left-Outer)" />
+    <path d="M336 523.711 L134 766 L274 766 Z" id="Folded-M-Left-Fold" fill="url(#Folded-M-Left-Bevel)" />
+    <path d="M276 265 L366 451 L350 469 L336 523.711 L234 495 L238 435 Z" id="Folded-M-Left-Return" fill="url(#Folded-M-Left-Seam)" />
+    <path d="M890 766 L748 265 L712 265 L658 451 L674 469 L750 766 Z" id="Folded-M-Right-Panel" fill="url(#Folded-M-Right-Outer)" />
+    <path d="M688 523.711 L890 766 L750 766 Z" id="Folded-M-Right-Fold" fill="url(#Folded-M-Right-Bevel)" />
+    <path d="M748 265 L658 451 L674 469 L688 523.711 L790 495 L786 435 Z" id="Folded-M-Right-Return" fill="url(#Folded-M-Right-Seam)" />
+    <path d="M276 265 L366 265 L512 572 L658 265 L748 265 L674 469 L512 839 L350 469 Z" id="Folded-M-Ribbon" fill="url(#Folded-M-East-Silk)" />
+    <path d="M276 265 L366 265 L512 572 L512 839 L350 469 Z" id="Folded-M-Centre-Crease" fill="url(#Folded-M-West-Silk)" />
+  </g>
+  <g id="Top-Left">
+    <circle cx="180" cy="174" r="49" fill="url(#Top-Left-Sunshine)" />
+    <path d="M185.5 104 L185.5 81 A5.5 5.5 0 0 0 174.5 81 L174.5 104 A5.5 5.5 0 0 0 185.5 104 Z" fill="#FFBC24" />
+    <path d="M225.595 120.602 L239.114 101.994 A5.5 5.5 0 0 0 230.214 95.529 L216.695 114.136 A5.5 5.5 0 0 0 225.595 120.602 Z" fill="#FFBC24" />
+    <path d="M248.274 157.6 L270.148 150.492 A5.5 5.5 0 0 0 266.749 140.031 L244.874 147.138 A5.5 5.5 0 0 0 248.274 157.6 Z" fill="#FFBC24" />
+    <path d="M244.874 200.862 L266.749 207.969 A5.5 5.5 0 0 0 270.148 197.508 L248.274 190.4 A5.5 5.5 0 0 0 244.874 200.862 Z" fill="#FFBC24" />
+    <path d="M216.695 233.864 L230.214 252.471 A5.5 5.5 0 0 0 239.114 246.006 L225.595 227.398 A5.5 5.5 0 0 0 216.695 233.864 Z" fill="#FFBC24" />
+    <path d="M174.5 244 L174.5 267 A5.5 5.5 0 0 0 185.5 267 L185.5 244 A5.5 5.5 0 0 0 174.5 244 Z" fill="#FFBC24" />
+    <path d="M134.405 227.398 L120.886 246.006 A5.5 5.5 0 0 0 129.786 252.471 L143.305 233.864 A5.5 5.5 0 0 0 134.405 227.398 Z" fill="#FFBC24" />
+    <path d="M111.726 190.4 L89.852 197.508 A5.5 5.5 0 0 0 93.251 207.969 L115.126 200.862 A5.5 5.5 0 0 0 111.726 190.4 Z" fill="#FFBC24" />
+    <path d="M115.126 147.138 L93.251 140.031 A5.5 5.5 0 0 0 89.852 150.492 L111.726 157.6 A5.5 5.5 0 0 0 115.126 147.138 Z" fill="#FFBC24" />
+    <path d="M143.305 114.136 L129.786 95.529 A5.5 5.5 0 0 0 120.886 101.994 L134.405 120.602 A5.5 5.5 0 0 0 143.305 114.136 Z" fill="#FFBC24" />
+  </g>
+  <g id="Bottom-Right">
+    <path d="M785 862 c50 -56 82 43 135 -8 c10 -11 23 3 12 14 c-58 61 -88 -37 -134 7 c-11 11 -24 -2 -13 -13 Z" fill="url(#Bottom-Right-Sea)" />
+    <path d="M785 906 c50 -56 82 43 135 -8 c10 -11 23 3 12 14 c-58 61 -88 -37 -134 7 c-11 11 -24 -2 -13 -13 Z" fill="url(#Bottom-Right-Sea)" />
+  </g>
+</svg>

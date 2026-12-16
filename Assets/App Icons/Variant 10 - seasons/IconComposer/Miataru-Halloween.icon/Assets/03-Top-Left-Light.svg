@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="Top-Left-Pumpkin" gradientUnits="userSpaceOnUse" x1="178" y1="83" x2="178" y2="230">
+      <stop offset="0" stop-color="#FFBC3A" />
+      <stop offset="1" stop-color="#FA9000" />
+    </linearGradient>
+  </defs>
+  <path d="M178 83 C143 123 161 188 230 179 C209 233 137 249 101 194 C70 145 112 83 178 83 Z" fill="url(#Top-Left-Pumpkin)" />
+  <path d="M235 95 C237.66 110.96 238.04 111.34 254 114 C238.04 116.66 237.66 117.04 235 133 C232.34 117.04 231.96 116.66 216 114 C231.96 111.34 232.34 110.96 235 95 Z" fill="#FFA913" />
+</svg>

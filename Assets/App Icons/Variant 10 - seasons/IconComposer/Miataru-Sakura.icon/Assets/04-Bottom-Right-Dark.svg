@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="Bottom-Right-Wind" gradientUnits="userSpaceOnUse" x1="822" y1="815" x2="895" y2="936">
+      <stop offset="0" stop-color="#FFC4DC" />
+      <stop offset="1" stop-color="#FF83B9" />
+    </linearGradient>
+  </defs>
+  <path d="M783 879 C770 840 791 802 838 810 L834 822 L853 822 C861 856 830 883 783 879 Z M847 905 C858 871 907 874 919 903 L908 909 L917 922 Q877 944 847 905 Z" fill="url(#Bottom-Right-Wind)" />
+</svg>

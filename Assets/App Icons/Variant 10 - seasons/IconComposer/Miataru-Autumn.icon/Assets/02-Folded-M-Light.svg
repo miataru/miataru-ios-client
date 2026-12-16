@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="Folded-M-Left-Outer" gradientUnits="userSpaceOnUse" x1="276" y1="265" x2="134" y2="766">
+      <stop offset="0" stop-color="#FEF6F4" />
+      <stop offset="0.55" stop-color="#FAE2DC" />
+      <stop offset="0.83" stop-color="#FEF6F4" />
+      <stop offset="1" stop-color="#FFFCFB" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Left-Bevel" gradientUnits="userSpaceOnUse" x1="345" y1="497" x2="256" y2="791">
+      <stop offset="0" stop-color="#F3B3A2" />
+      <stop offset="0.52" stop-color="#FADED6" />
+      <stop offset="1" stop-color="#FEFAF9" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Left-Seam" gradientUnits="userSpaceOnUse" x1="350" y1="469" x2="279" y2="494">
+      <stop offset="0" stop-color="#ED8C72" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="#ED8C72" stop-opacity="0.13" />
+      <stop offset="1" stop-color="#ED8C72" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Right-Outer" gradientUnits="userSpaceOnUse" x1="748" y1="265" x2="890" y2="766">
+      <stop offset="0" stop-color="#FEF6F4" />
+      <stop offset="0.55" stop-color="#FAE2DC" />
+      <stop offset="0.83" stop-color="#FEF6F4" />
+      <stop offset="1" stop-color="#FFFCFB" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Right-Bevel" gradientUnits="userSpaceOnUse" x1="679" y1="497" x2="768" y2="791">
+      <stop offset="0" stop-color="#F3B3A2" />
+      <stop offset="0.52" stop-color="#FADED6" />
+      <stop offset="1" stop-color="#FEFAF9" />
+    </linearGradient>
+    <linearGradient id="Folded-M-Right-Seam" gradientUnits="userSpaceOnUse" x1="674" y1="469" x2="745" y2="494">
+      <stop offset="0" stop-color="#ED8C72" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="#ED8C72" stop-opacity="0.13" />
+      <stop offset="1" stop-color="#ED8C72" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="Folded-M-East-Silk" gradientUnits="userSpaceOnUse" x1="512" y1="265" x2="512" y2="839">
+      <stop offset="0" stop-color="#FFFDFC" />
+      <stop offset="0.3" stop-color="#FEF8F7" />
+      <stop offset="0.54" stop-color="#FCEAE6" />
+      <stop offset="0.77" stop-color="#FADFD8" />
+      <stop offset="1" stop-color="#FDF2EF" />
+    </linearGradient>
+    <linearGradient id="Folded-M-West-Silk" gradientUnits="userSpaceOnUse" x1="512" y1="265" x2="512" y2="839">
+      <stop offset="0" stop-color="#FFFDFC" />
+      <stop offset="0.3" stop-color="#FEF8F7" />
+      <stop offset="0.54" stop-color="#FCEAE6" />
+      <stop offset="0.77" stop-color="#F8D1C7" />
+      <stop offset="1" stop-color="#FBE5DF" />
+    </linearGradient>
+  </defs>
+  <path d="M134 766 L276 265 L312 265 L366 451 L350 469 L274 766 Z" id="Folded-M-Left-Panel" fill="url(#Folded-M-Left-Outer)" />
+  <path d="M336 523.711 L134 766 L274 766 Z" id="Folded-M-Left-Fold" fill="url(#Folded-M-Left-Bevel)" />
+  <path d="M276 265 L366 451 L350 469 L336 523.711 L234 495 L238 435 Z" id="Folded-M-Left-Return" fill="url(#Folded-M-Left-Seam)" />
+  <path d="M890 766 L748 265 L712 265 L658 451 L674 469 L750 766 Z" id="Folded-M-Right-Panel" fill="url(#Folded-M-Right-Outer)" />
+  <path d="M688 523.711 L890 766 L750 766 Z" id="Folded-M-Right-Fold" fill="url(#Folded-M-Right-Bevel)" />
+  <path d="M748 265 L658 451 L674 469 L688 523.711 L790 495 L786 435 Z" id="Folded-M-Right-Return" fill="url(#Folded-M-Right-Seam)" />
+  <path d="M276 265 L366 265 L512 572 L658 265 L748 265 L674 469 L512 839 L350 469 Z" id="Folded-M-Ribbon" fill="url(#Folded-M-East-Silk)" />
+  <path d="M276 265 L366 265 L512 572 L512 839 L350 469 Z" id="Folded-M-Centre-Crease" fill="url(#Folded-M-West-Silk)" />
+</svg>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="Top-Left-Champagne" gradientUnits="userSpaceOnUse" x1="181" y1="77" x2="181" y2="271">
+      <stop offset="0" stop-color="#F5B731" />
+      <stop offset="1" stop-color="#C07704" />
+    </linearGradient>
+  </defs>
+  <path d="M184.5 151 L184.5 104 A4.5 4.5 0 0 0 175.5 104 L175.5 151 A4.5 4.5 0 0 0 184.5 151 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="180" cy="83" r="7" fill="url(#Top-Left-Champagne)" />
+  <path d="M195.897 156.465 L209.897 132.217 A4.5 4.5 0 0 0 202.103 127.717 L188.103 151.965 A4.5 4.5 0 0 0 195.897 156.465 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="216.5" cy="111.78" r="6" fill="url(#Top-Left-Champagne)" />
+  <path d="M203.035 166.897 L243.738 143.397 A4.5 4.5 0 0 0 239.238 135.603 L198.535 159.103 A4.5 4.5 0 0 0 203.035 166.897 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="259.674" cy="129" r="7" fill="url(#Top-Left-Champagne)" />
+  <path d="M204 179.5 L232 179.5 A4.5 4.5 0 0 0 232 170.5 L204 170.5 A4.5 4.5 0 0 0 204 179.5 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="253" cy="175" r="6" fill="url(#Top-Left-Champagne)" />
+  <path d="M198.535 190.897 L239.238 214.397 A4.5 4.5 0 0 0 243.738 206.603 L203.035 183.103 A4.5 4.5 0 0 0 198.535 190.897 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="259.674" cy="221" r="7" fill="url(#Top-Left-Champagne)" />
+  <path d="M188.103 198.035 L202.103 222.283 A4.5 4.5 0 0 0 209.897 217.783 L195.897 193.535 A4.5 4.5 0 0 0 188.103 198.035 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="216.5" cy="238.22" r="6" fill="url(#Top-Left-Champagne)" />
+  <path d="M175.5 199 L175.5 246 A4.5 4.5 0 0 0 184.5 246 L184.5 199 A4.5 4.5 0 0 0 175.5 199 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="180" cy="267" r="7" fill="url(#Top-Left-Champagne)" />
+  <path d="M164.103 193.535 L150.103 217.783 A4.5 4.5 0 0 0 157.897 222.283 L171.897 198.035 A4.5 4.5 0 0 0 164.103 193.535 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="143.5" cy="238.22" r="6" fill="url(#Top-Left-Champagne)" />
+  <path d="M156.965 183.103 L116.262 206.603 A4.5 4.5 0 0 0 120.762 214.397 L161.465 190.897 A4.5 4.5 0 0 0 156.965 183.103 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="100.326" cy="221" r="7" fill="url(#Top-Left-Champagne)" />
+  <path d="M156 170.5 L128 170.5 A4.5 4.5 0 0 0 128 179.5 L156 179.5 A4.5 4.5 0 0 0 156 170.5 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="107" cy="175" r="6" fill="url(#Top-Left-Champagne)" />
+  <path d="M161.465 159.103 L120.762 135.603 A4.5 4.5 0 0 0 116.262 143.397 L156.965 166.897 A4.5 4.5 0 0 0 161.465 159.103 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="100.326" cy="129" r="7" fill="url(#Top-Left-Champagne)" />
+  <path d="M171.897 151.965 L157.897 127.717 A4.5 4.5 0 0 0 150.103 132.217 L164.103 156.465 A4.5 4.5 0 0 0 171.897 151.965 Z" fill="url(#Top-Left-Champagne)" />
+  <circle cx="143.5" cy="111.78" r="6" fill="url(#Top-Left-Champagne)" />
+  <circle cx="180" cy="175" r="10" fill="url(#Top-Left-Champagne)" />
+</svg>
