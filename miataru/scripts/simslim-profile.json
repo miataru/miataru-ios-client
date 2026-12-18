@@ -1,0 +1,5 @@
+{
+  "name": "miataru",
+  "description": "Miataru development and simulator tests with Maps, WidgetKit, Live Activities, account and Keychain services, web links, Shortcuts, Spotlight, and photo import.",
+  "except": ["apps", "widgets", "icloud", "web", "siri", "search", "photos"]
+}

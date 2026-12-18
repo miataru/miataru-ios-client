@@ -165,7 +165,6 @@ def validate_result(bundle: Path) -> dict:
 
 
 def run_xcode(lane: str, selectors: list[str], paths: list[str]) -> bool:
-    subprocess.run([sys.executable, str(SCRIPTS / "verify-metadata.py")], check=True, cwd=ROOT)
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     bundle = ARTIFACTS / f"{lane}-{stamp}-{os.getpid()}.xcresult"
@@ -252,7 +251,8 @@ def main() -> int:
     config = json.loads(MAP.read_text())
     paths = changed_paths(args.base)
     if args.mode == "tooling":
-        subprocess.run(["bash", "-n", str(SCRIPTS / "verify.sh"), str(SCRIPTS / "_test-common.sh")], check=True)
+        for script in sorted(SCRIPTS.glob("*.sh")):
+            subprocess.run(["bash", "-n", str(script)], check=True)
         subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", str(SCRIPTS), "-p", "test_verify.py"], check=True)
         subprocess.run([sys.executable, str(SCRIPTS / "verify-metadata.py")], check=True)
         subprocess.run([sys.executable, str(SCRIPTS / "documentation-inventory.py"), "--check"], check=True)

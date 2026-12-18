@@ -7,97 +7,30 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 PROJECT_PATH="${PROJECT_PATH:-$REPO_ROOT/miataru.xcodeproj}"
 SCHEME="${SCHEME:-miataru}"
 CONFIGURATION="${CONFIGURATION:-Debug}"
-TEST_USE_DEDICATED_SIMULATOR="${TEST_USE_DEDICATED_SIMULATOR:-1}"
-TEST_SIMULATOR_NAME="${TEST_SIMULATOR_NAME:-miataru Tests - iPhone 16}"
-TEST_SIMULATOR_DEVICE_TYPE="${TEST_SIMULATOR_DEVICE_TYPE:-com.apple.CoreSimulator.SimDeviceType.iPhone-16}"
 TEST_OUTPUT="${TEST_OUTPUT:-summary}"
 TEST_LOG_DIR="${TEST_LOG_DIR:-$REPO_ROOT/artifacts/test-logs}"
 TEST_SUMMARY_MAX_LINES="${TEST_SUMMARY_MAX_LINES:-200}"
-TEST_LOCK_PATH="${TEST_LOCK_PATH:-$REPO_ROOT/artifacts/xcode-test.lock}"
 TEST_DERIVED_DATA_PATH="${TEST_DERIVED_DATA_PATH:-$REPO_ROOT/artifacts/DerivedData}"
 
-latest_ios_runtime_id() {
-  xcrun simctl list runtimes available | awk -F ' - ' '/iOS .*com.apple.CoreSimulator.SimRuntime.iOS-/{print $NF}' | tail -n1
-}
+# shellcheck source=./_simulator-common.sh
+source "$SCRIPT_DIR/_simulator-common.sh"
 
-find_simulator_udid_by_name() {
-  local simulator_name="$1"
-  xcrun simctl list devices available | awk -v target="$simulator_name" '
-    index($0, target " (") > 0 {
-      if (match($0, /[0-9A-F-]{36}/)) {
-        print substr($0, RSTART, RLENGTH)
-        exit
-      }
-    }
-  '
-}
-
-ensure_test_simulator() {
-  local simulator_name="$1"
-  local device_type_id="$2"
-
-  local existing
-  existing="$(find_simulator_udid_by_name "$simulator_name" || true)"
-  if [[ -n "$existing" ]]; then
-    echo "$existing"
+resolve_test_udid() {
+  if [[ -z "${TEST_DESTINATION:-}" ]]; then
+    ensure_simulator "$TEST_SIMULATOR_NAME" "$TEST_SIMULATOR_DEVICE_TYPE"
     return
   fi
 
-  local runtime_id
-  runtime_id="$(latest_ios_runtime_id)"
-  if [[ -z "$runtime_id" ]]; then
-    echo "Unable to find available iOS simulator runtime." >&2
-    exit 1
+  local prefix="platform=iOS Simulator,id="
+  local udid=""
+  if [[ "$TEST_DESTINATION" == "$prefix"* && -n "${TEST_DESTINATION#"$prefix"}" ]]; then
+    udid="$(find_simulator_udid "$TEST_SIMULATOR_NAME" "${TEST_DESTINATION#"$prefix"}")" || return
   fi
-
-  echo "Creating simulator: $simulator_name ($device_type_id, $runtime_id)" >&2
-  xcrun simctl create "$simulator_name" "$device_type_id" "$runtime_id" >/dev/null
-
-  local created
-  created="$(find_simulator_udid_by_name "$simulator_name" || true)"
-  if [[ -z "$created" ]]; then
-    echo "Failed to create simulator for $simulator_name" >&2
-    exit 1
+  if [[ -z "$udid" ]]; then
+    echo "TEST_DESTINATION must identify '$TEST_SIMULATOR_NAME' as platform=iOS Simulator,id=<UDID>." >&2
+    return 2
   fi
-
-  echo "$created"
-}
-
-resolve_destination() {
-  if [[ -n "${TEST_DESTINATION:-}" ]]; then
-    echo "$TEST_DESTINATION"
-    return
-  fi
-
-  if [[ "$TEST_USE_DEDICATED_SIMULATOR" == "1" ]]; then
-    local dedicated_udid
-    dedicated_udid="$(ensure_test_simulator "$TEST_SIMULATOR_NAME" "$TEST_SIMULATOR_DEVICE_TYPE")"
-    echo "platform=iOS Simulator,id=$dedicated_udid"
-    return
-  fi
-
-  local booted
-  booted="$(xcrun simctl list devices available | grep -E 'iPhone|iPad' | grep 'Booted' | head -n1 | awk -F '[()]' '{print $2}')"
-  if [[ -n "$booted" ]]; then
-    echo "platform=iOS Simulator,id=$booted"
-    return
-  fi
-
-  local first_iphone
-  first_iphone="$(xcrun simctl list devices available | grep 'iPhone' | head -n1 | awk -F '[()]' '{print $2}')"
-  if [[ -n "$first_iphone" ]]; then
-    echo "platform=iOS Simulator,id=$first_iphone"
-    return
-  fi
-
-  local first_ipad
-  first_ipad="$(xcrun simctl list devices available | grep 'iPad' | head -n1 | awk -F '[()]' '{print $2}')"
-  if [[ -n "$first_ipad" ]]; then
-    echo "platform=iOS Simulator,id=$first_ipad"
-    return
-  fi
-
-  echo "platform=iOS Simulator,name=iPhone 16"
+  printf '%s\n' "$udid"
 }
 
 sanitize_log_label() {
@@ -218,12 +151,10 @@ run_xcodebuild_test() {
   local only_testing="$1"
   shift
 
-  mkdir -p "$(dirname "$TEST_LOCK_PATH")"
-
   case "$TEST_OUTPUT" in
     full)
       echo "  output: full"
-      lockf -t 0 "$TEST_LOCK_PATH" xcodebuild test "$@"
+      xcodebuild test "$@"
       ;;
     summary)
       local errexit_was_set
@@ -244,7 +175,7 @@ run_xcodebuild_test() {
       echo "Focused xcodebuild output:"
 
       set +e
-      lockf -t 0 "$TEST_LOCK_PATH" xcodebuild test "$@" 2>&1 | tee "$log_file" | filter_xcodebuild_summary
+      xcodebuild test "$@" 2>&1 | tee "$log_file" | filter_xcodebuild_summary
       status="${PIPESTATUS[0]}"
       if [[ "$errexit_was_set" == "1" ]]; then
         set -e
@@ -278,8 +209,23 @@ run_tests() {
   local only_testing="${1:-}"
   shift || true
 
-  local destination
-  destination="$(resolve_destination)"
+  local arg
+  for arg in "$@"; do
+    case "$arg" in
+      -destination|-destination=*)
+        echo "Use TEST_DESTINATION to select the dedicated simulator by UDID." >&2
+        return 2
+        ;;
+    esac
+  done
+
+  require_simslim
+  lock_simulator_workflow
+  python3 "$SCRIPT_DIR/verify-metadata.py"
+  local udid destination
+  udid="$(resolve_test_udid)"
+  destination="platform=iOS Simulator,id=$udid"
+  prepare_simulator "$udid"
 
   local args=(
     -project "$PROJECT_PATH"
@@ -315,5 +261,5 @@ run_tests() {
     echo "  only-testing: explicit argument"
   fi
 
-  run_xcodebuild_test "$only_testing" "${args[@]}" "$@"
+  run_xcodebuild_test "$only_testing" "${args[@]}" "$@" -parallel-testing-enabled NO
 }

@@ -1,4 +1,5 @@
 version 3.7
+- Integrated simslim for dedicated development simulators and all scripted Miataru simulator tests.
 - Replaced all nine Icon Composer documents with the corrected versions in build 5.
 - Updated the default app icon and added eight seasonal alternatives with previews under Advanced options → App behavior → App Icon.
 

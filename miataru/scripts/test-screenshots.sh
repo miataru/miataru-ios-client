@@ -7,9 +7,11 @@ PROJECT_PATH="${PROJECT_PATH:-$REPO_ROOT/miataru.xcodeproj}"
 SCHEME="${SCHEME:-miataru-Screenshots}"
 CONFIGURATION="${CONFIGURATION:-Debug}"
 TEST_PLAN="${TEST_PLAN:-Screenshots}"
-SCREENSHOT_SIMULATOR_PREFIX="${SCREENSHOT_SIMULATOR_PREFIX:-miataru Screenshots - }"
+# shellcheck source=./_simulator-common.sh
+source "$SCRIPT_DIR/_simulator-common.sh"
 
 ARTIFACT_ROOT="${ARTIFACT_ROOT:-$REPO_ROOT/artifacts}"
+TEST_DERIVED_DATA_PATH="${TEST_DERIVED_DATA_PATH:-$ARTIFACT_ROOT/DerivedData}"
 SCREENSHOT_ROOT=""
 XCRESULT_ROOT=""
 APP_VERSION=""
@@ -19,15 +21,7 @@ ARTIFACT_VERSION_TAG=""
 SUPPORTED_LANGUAGES=(en de ja fr es zh-Hans nl da it fi)
 LANGUAGES=("${SUPPORTED_LANGUAGES[@]}")
 
-extra_xcodebuild_args=()
-if [[ "${XCODEBUILD_DRY_RUN:-0}" == "1" ]]; then
-  extra_xcodebuild_args+=("-dry-run")
-fi
-
-device_specs=(
-  "iPhone 16 Pro Max|com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max"
-  "iPad Pro 13-inch (M5)|com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB"
-)
+device_specs=("${screenshot_device_specs[@]}")
 
 scenario_specs=(
   "root-devices|miataruScreenshotUITests/FeatureScreenshotScenariosUITests/test_01_root_devices|Root Devices Startansicht"
@@ -81,7 +75,7 @@ Environment:
   SCREENSHOT_TESTS_CSV   Optional comma-separated selectors (same forms as --test)
   LANGUAGES_CSV          Optional comma-separated language list (same as --languages)
   DEVICE_NAMES_CSV       Optional comma-separated device selectors (same as --device)
-  XCODEBUILD_DRY_RUN=1   Build/test dry-run without attachment export
+  XCODEBUILD_DRY_RUN=1   Build for testing without running tests or exporting attachments
   APP_VERSION_OVERRIDE   Override app marketing version in artifact structure
   APP_BUILD_OVERRIDE     Override app build number in artifact structure
   ARTIFACT_VERSION_TAG   Explicit artifact version folder name (highest priority)
@@ -452,6 +446,9 @@ fi
 resolve_selected_tests
 resolve_selected_languages
 resolve_selected_devices
+require_simslim
+lock_simulator_workflow
+python3 "$SCRIPT_DIR/verify-metadata.py"
 resolve_app_version_info
 
 region_for_language() {
@@ -497,63 +494,9 @@ configure_simulator_locale() {
 
   echo "Configuring simulator locale: language=$apple_language locale=$apple_locale ($udid)" >&2
 
-  xcrun simctl boot "$udid" >/dev/null 2>&1 || true
-  xcrun simctl bootstatus "$udid" -b >/dev/null
   xcrun simctl spawn "$udid" defaults write NSGlobalDomain AppleLanguages -array "$apple_language"
   xcrun simctl spawn "$udid" defaults write NSGlobalDomain AppleLocale -string "$apple_locale"
   xcrun simctl terminate "$udid" com.miataru.ios >/dev/null 2>&1 || true
-}
-
-latest_ios_runtime_id() {
-  xcrun simctl list runtimes available | awk -F ' - ' '/iOS .*com.apple.CoreSimulator.SimRuntime.iOS-/{print $NF}' | tail -n1
-}
-
-find_simulator_udid_by_name() {
-  local simulator_name="$1"
-  xcrun simctl list devices available | awk -v target="$simulator_name" '
-    index($0, target " (") > 0 {
-      if (match($0, /[0-9A-F-]{36}/)) {
-        print substr($0, RSTART, RLENGTH)
-        exit
-      }
-    }
-  '
-}
-
-screenshot_simulator_name() {
-  local device_name="$1"
-  printf '%s%s' "$SCREENSHOT_SIMULATOR_PREFIX" "$device_name"
-}
-
-ensure_simulator() {
-  local simulator_name="$1"
-  local device_type_id="$2"
-
-  local existing
-  existing="$(find_simulator_udid_by_name "$simulator_name" || true)"
-  if [[ -n "$existing" ]]; then
-    echo "$existing"
-    return
-  fi
-
-  local runtime_id
-  runtime_id="$(latest_ios_runtime_id)"
-  if [[ -z "$runtime_id" ]]; then
-    echo "Unable to find available iOS simulator runtime." >&2
-    exit 1
-  fi
-
-  echo "Creating simulator: $simulator_name ($device_type_id, $runtime_id)" >&2
-  xcrun simctl create "$simulator_name" "$device_type_id" "$runtime_id" >/dev/null
-
-  local created
-  created="$(find_simulator_udid_by_name "$simulator_name" || true)"
-  if [[ -z "$created" ]]; then
-    echo "Failed to create simulator for $simulator_name" >&2
-    exit 1
-  fi
-
-  echo "$created"
 }
 
 run_single_capture() {
@@ -580,16 +523,21 @@ run_single_capture() {
   mkdir -p "$export_dir" "$target_dir"
 
   echo "Running screenshot suite for language=$language region=$region device=$device_name ($udid)" >&2
+  prepare_simulator "$udid"
   configure_simulator_locale "$udid" "$language" "$region"
 
+  local action=test
+  if [[ "${XCODEBUILD_DRY_RUN:-0}" == "1" ]]; then
+    action=build-for-testing
+  fi
   local xcodebuild_args=(
-    test
+    "$action"
     -project "$PROJECT_PATH"
     -scheme "$SCHEME"
     -configuration "$CONFIGURATION"
     -testPlan "$TEST_PLAN"
     -destination "platform=iOS Simulator,id=$udid"
-    -derivedDataPath "$ARTIFACT_ROOT/DerivedData"
+    -derivedDataPath "$TEST_DERIVED_DATA_PATH"
     -resultBundlePath "$result_bundle"
     -parallel-testing-enabled NO
     -parallel-testing-worker-count 1
@@ -601,17 +549,14 @@ run_single_capture() {
   if (( selected_count > 0 )); then
     xcodebuild_args+=("${only_testing_args[@]}")
   fi
-  if [[ ${#extra_xcodebuild_args[@]} -gt 0 ]]; then
-    xcodebuild_args+=("${extra_xcodebuild_args[@]}")
-  fi
 
   SCREENSHOT_LANG="$language" \
   SCREENSHOT_REGION="$region" \
   SCREENSHOT_DEVICE_NAME="$device_name" \
-  lockf -t 0 "$ARTIFACT_ROOT/xcode-test.lock" xcodebuild "${xcodebuild_args[@]}"
+  xcodebuild "${xcodebuild_args[@]}"
 
   if [[ "${XCODEBUILD_DRY_RUN:-0}" == "1" ]]; then
-    echo "Dry-run enabled, skipping xcresult attachment export." >&2
+    echo "Build for testing completed. Skipping test execution and attachment export." >&2
     cat > "$target_dir/manifest.json" <<EOF
 {
   "language": "$language",
@@ -751,7 +696,7 @@ for language in "${LANGUAGES[@]}"; do
   region="$(region_for_language "$language")"
   for spec in "${EFFECTIVE_DEVICE_SPECS[@]}"; do
     IFS='|' read -r device_name type_id <<< "$spec"
-    udid="$(ensure_simulator "$(screenshot_simulator_name "$device_name")" "$type_id")"
+    udid="$(ensure_simulator "$SCREENSHOT_SIMULATOR_PREFIX$device_name" "$type_id")"
     run_single_capture "$language" "$region" "$device_name" "$udid"
   done
 done

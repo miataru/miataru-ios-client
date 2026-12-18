@@ -42,6 +42,7 @@
     "miataru/scripts/verify.sh affected --dry-run --explain",
     "miataru/scripts/verify.sh tooling",
     "miataru/scripts/verify.sh release",
+    "miataru/scripts/simulator.sh status",
     "tools/SwiftProjectGraph/run.sh doctor"
   ],
   "documentRules": [

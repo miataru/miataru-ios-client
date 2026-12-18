@@ -15,6 +15,8 @@ The suite runs serially (maximum 1 parallel simulator instance) and is separated
 - Test plan: `Screenshots.xctestplan`
 - Test target: `miataruScreenshotUITests`
 - Trigger script: `miataru/scripts/test-screenshots.sh`
+- Simulator preparation applies and verifies the shared simslim profile before configuring the locale and running Xcode. See the [development setup](../miataru/DEVELOPMENT.md#verification-and-graph-workflow).
+- Set `XCODEBUILD_DRY_RUN=1` to prepare the simulators and build the selected screenshot test target without running tests or exporting attachments.
 
 ## Trigger
 

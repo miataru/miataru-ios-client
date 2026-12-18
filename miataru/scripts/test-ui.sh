@@ -6,4 +6,4 @@ SCHEME="${SCHEME:-miataru-FunctionalUI}"
 # shellcheck source=./_test-common.sh
 source "$SCRIPT_DIR/_test-common.sh"
 
-run_tests "miataruUITests" -testPlan "${TEST_PLAN:-FunctionalSerial}" -parallel-testing-enabled NO "$@"
+run_tests "miataruUITests" -testPlan "${TEST_PLAN:-FunctionalSerial}" "$@"

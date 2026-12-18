@@ -8,7 +8,6 @@ source "$SCRIPT_DIR/_test-common.sh"
 
 run_tests "" \
   -testPlan "${TEST_PLAN:-FunctionalSerial}" \
-  -parallel-testing-enabled NO \
   -parallel-testing-worker-count 1 \
   -maximum-parallel-testing-workers 1 \
   -maximum-concurrent-test-simulator-destinations 1 \
